@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@microsoft/clarity": "^1.0.2",
     "@tailwindcss/vite": "^4.3.1",
     "framer-motion": "^12.23.24",
     "highlight.js": "^11.11.1",
