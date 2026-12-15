@@ -9,9 +9,8 @@ import App from './App';
 import './index.css';
 import Clarity from '@microsoft/clarity';
 
-const clarityProjectId = (import.meta as any).env?.VITE_CLARITY_PROJECT_ID as string | undefined;
-if (clarityProjectId && (import.meta as any).env?.PROD) {
-  Clarity.init(clarityProjectId);
+if ((import.meta as any).env?.PROD) {
+  Clarity.init('ztak0aw7f7');
 }
 
 const rootElement = document.getElementById('root');
