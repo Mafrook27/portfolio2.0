@@ -1,0 +1,167 @@
+/* Pen doodles for the certificates. Each stroke draws once when the section comes into view. */
+.cert-dw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: cert-dw 0.7s ease-out both;
+}
+@keyframes cert-dw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.cert-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cert-pop 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+@keyframes cert-pop {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.cert-squeeze {
+  animation: cert-squeeze 2.6s ease-in-out both;
+}
+@keyframes cert-squeeze {
+  0%,
+  10% {
+    transform: none;
+  }
+  35%,
+  65% {
+    transform: scale(0.36, 1.25);
+  }
+  90%,
+  100% {
+    transform: none;
+  }
+}
+.cert-base {
+  animation: cert-base-fade 2.6s ease-in-out both;
+}
+@keyframes cert-base-fade {
+  0%,
+  10% {
+    opacity: 1;
+  }
+  30%,
+  70% {
+    opacity: 0;
+  }
+  90%,
+  100% {
+    opacity: 1;
+  }
+}
+.cert-notch {
+  opacity: 0;
+  animation: cert-notch 2.6s ease-in-out both;
+}
+@keyframes cert-notch {
+  0%,
+  30% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  38%,
+  62% {
+    opacity: 1;
+    transform: translateY(-1px);
+  }
+  72%,
+  100% {
+    opacity: 0;
+  }
+}
+.cert-half {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation:
+    cert-half 1.6s ease-out both,
+    cert-half-move 3.2s ease-in-out 1.6s infinite alternate;
+}
+@keyframes cert-half {
+  to {
+    stroke-dashoffset: 0.5;
+  }
+}
+
+@keyframes cert-half-move {
+  from {
+    stroke-dashoffset: 0.5;
+  }
+  to {
+    stroke-dashoffset: 0.44;
+  }
+}
+.cert-halfpen {
+  animation:
+    cert-halfpen-draw 1.6s ease-out both,
+    cert-halfpen-move 3.2s ease-in-out 1.6s infinite alternate;
+}
+@keyframes cert-halfpen-draw {
+  from {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  to {
+    offset-distance: 50%;
+    opacity: 1;
+  }
+}
+
+@keyframes cert-halfpen-move {
+  from {
+    offset-distance: 50%;
+  }
+  to {
+    offset-distance: 56%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cert-dw {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .cert-pop,
+  .cert-squeeze,
+  .cert-base {
+    animation: none;
+  }
+  .cert-notch {
+    animation: none;
+    opacity: 0;
+  }
+  .cert-half {
+    animation: none;
+    stroke-dashoffset: 0.47;
+  }
+  .cert-halfpen {
+    animation: none;
+    offset-distance: 53%;
+  }
+}
+
+/* Hover or keyboard focus on a certificate draws its doodle again. */
+.cert-item:hover .cert-dw,
+.cert-item:focus-visible .cert-dw {
+  animation: cert-dw-again 0.7s ease-out both;
+  animation-delay: 0s !important;
+}
+@keyframes cert-dw-again {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

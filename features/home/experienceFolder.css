@@ -1,0 +1,341 @@
+/* The experience folder: one tab per job, paper sheets inside, a pocket at the front.
+   Phone: two steps per page, tap the page for the next one.
+   Desktop: every step on one page, which rises a little on hover. */
+.folder {
+  position: relative;
+  width: 100%;
+  min-height: 590px;
+  margin: 0 auto;
+}
+
+.folder-layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  transition: top 0.35s ease;
+}
+
+.folder-tab {
+  position: absolute;
+  top: 0;
+  width: 29.4%;
+  height: 46px;
+  padding: 5px 0 0 12px;
+  border-radius: 10px 10px 0 0;
+  clip-path: polygon(0 0, 86% 0, 100% 100%, 0 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: start;
+  cursor: pointer;
+}
+
+.folder-tab-name {
+  font-size: 19px;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.folder-tab-years {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #4a4f68;
+}
+
+.folder-body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 40px;
+  bottom: 0;
+  border-radius: 4px 12px 12px 12px;
+  box-shadow: 0 -2px 6px -3px rgba(60, 40, 30, 0.25);
+}
+
+.folder-color-yellow {
+  background-color: #f6de9e;
+}
+.folder-color-pink {
+  background-color: #f8c2d0;
+}
+.folder-color-grey {
+  background-color: #e7ece9;
+}
+
+.folder-body,
+.folder-pocket-face {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 40%);
+}
+
+/* All pages share one grid cell, so the folder grows to fit the longest page. */
+.folder-pages {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  margin: 0 12px;
+  padding: 94px 0 20px;
+}
+
+.folder-page {
+  grid-area: 1 / 1;
+  position: relative;
+  min-height: 476px;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 18px 0;
+  border-radius: 4px 4px 0 0;
+  box-shadow: 0 -3px 10px -5px rgba(60, 40, 30, 0.35);
+  text-align: start;
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Pages behind the front one peek out a little. */
+.folder-page[data-depth='0'] {
+  z-index: 4;
+}
+.folder-page[data-depth='1'] {
+  z-index: 3;
+  transform: translate(6px, -6px) rotate(1.2deg);
+}
+.folder-page[data-depth='2'] {
+  z-index: 2;
+  transform: translate(10px, -10px) rotate(2deg);
+}
+
+/* The page you tapped lifts off and slides to the back. */
+.folder-page.is-leaving {
+  animation: folder-page-leave 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes folder-page-leave {
+  0% {
+    z-index: 4;
+    transform: none;
+  }
+  45% {
+    z-index: 4;
+    transform: translate(-12px, -30px) rotate(-4deg);
+  }
+  50% {
+    z-index: 1;
+  }
+  100% {
+    z-index: 1;
+    transform: translate(10px, -10px) rotate(2deg);
+  }
+}
+
+.folder-company {
+  margin: 0;
+  font-size: 25px;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.folder-meta {
+  margin: 4px 0 16px;
+  font-size: 11px;
+  color: #4a4f68;
+}
+
+.folder-next {
+  margin: auto 0 0;
+  /* Leaves room for the folder's pocket, which covers the bottom of the page. */
+  padding: 0 0 62px 30px;
+  font-size: 19px;
+  color: var(--green);
+}
+
+/* Timeline: a dot per step, joined by a thin line. */
+.timeline-step {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 12px;
+}
+
+.timeline-rail {
+  position: relative;
+}
+
+.timeline-rail::before,
+.timeline-rail::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  width: 2px;
+  background: rgba(17, 135, 90, 0.35);
+}
+
+.timeline-rail::before {
+  top: -18px;
+  height: 27px;
+}
+
+.timeline-rail::after {
+  top: 19px;
+  bottom: -2px;
+}
+
+.timeline-step:first-child .timeline-rail::before,
+.timeline-step:last-child .timeline-rail::after {
+  display: none;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: 3px;
+  top: 7px;
+  width: 12px;
+  height: 12px;
+  border-radius: 99px;
+  border: 2.5px solid var(--green);
+  background: var(--paper-sheet);
+}
+
+.timeline-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.timeline-tag {
+  font-family: 'Caveat', cursive;
+  font-size: 17px;
+  color: var(--green);
+}
+
+.timeline-text {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #4a4f68;
+}
+
+.folder-pocket {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 60px;
+  z-index: 10;
+  pointer-events: none;
+  filter: drop-shadow(0 -3px 4px rgba(60, 40, 30, 0.28)) drop-shadow(0 14px 14px rgba(60, 40, 30, 0.22));
+}
+
+.folder-pocket-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px 4px 14px 14px;
+  -webkit-mask: radial-gradient(circle at 50% 0, transparent 24px, #000 25px);
+  mask: radial-gradient(circle at 50% 0, transparent 24px, #000 25px);
+}
+
+.folder-pocket-face::after {
+  content: '';
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+  border-top: 1.5px dashed rgba(60, 40, 30, 0.18);
+}
+
+/* Loose sheets behind the page (desktop only). */
+.folder-sheet {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .folder {
+    max-width: 1000px;
+    min-height: 610px;
+  }
+
+  .folder-tab {
+    width: 190px;
+  }
+
+  .folder-body {
+    border-radius: 4px 14px 14px 14px;
+  }
+
+  .folder-sheet {
+    display: block;
+    position: absolute;
+    height: 500px;
+    z-index: 4;
+    border-radius: 4px 4px 0 0;
+    box-shadow: 0 -2px 6px -4px rgba(60, 40, 30, 0.3);
+  }
+
+  .folder-pages {
+    margin: 0 18px;
+    padding-bottom: 16px;
+    transition: transform 0.45s cubic-bezier(0.3, 0.7, 0.3, 1);
+  }
+
+  .folder:hover .folder-pages,
+  .folder:focus-within .folder-pages {
+    transform: translateY(-22px);
+  }
+
+  .folder-page {
+    min-height: 500px;
+    padding: 24px 32px 40px;
+  }
+
+  .folder-layer {
+    bottom: 0;
+  }
+
+  .folder-company {
+    font-size: 32px;
+  }
+
+  .folder-meta {
+    margin: 6px 0 22px;
+    font-size: 13px;
+  }
+
+  .folder-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .folder-page,
+  .folder-pages,
+  .folder-layer {
+    transition: none;
+  }
+  .folder-page.is-leaving {
+    animation: none;
+  }
+}
+
+/* Tabs sit at fixed places, so switching jobs never moves them. */
+.folder-tab-0 {
+  left: 2.8%;
+}
+.folder-tab-1 {
+  left: 35.3%;
+}
+.folder-tab-2 {
+  left: 67.8%;
+}
+
+@media (min-width: 1024px) {
+  .folder-tab-0 {
+    left: 10px;
+  }
+  .folder-tab-1 {
+    left: 200px;
+  }
+  .folder-tab-2 {
+    left: 390px;
+  }
+}

@@ -1,0 +1,886 @@
+/* Hero role line: frontend, backend, DevOps, then full-stack. One 24s loop, transform and opacity only. */
+@keyframes role-1 {
+  0.00% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  0.83% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  2.71% {
+    opacity: 1;
+    transform: none;
+  }
+  15.83% {
+    opacity: 1;
+    transform: none;
+  }
+  17.50% {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  100.00% {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+}
+.role-1 {
+  animation: role-1 24s ease-in-out infinite;
+}
+@keyframes role-2 {
+  0.00% {
+    stroke-dashoffset: 1;
+  }
+  3.12% {
+    stroke-dashoffset: 1;
+  }
+  5.21% {
+    stroke-dashoffset: 0;
+  }
+  100.00% {
+    stroke-dashoffset: 0;
+  }
+}
+.role-2 {
+  animation: role-2 24s ease-out infinite;
+}
+@keyframes role-3 {
+  0.00% {
+    stroke-dashoffset: 1;
+  }
+  4.79% {
+    stroke-dashoffset: 1;
+  }
+  5.83% {
+    stroke-dashoffset: 0;
+  }
+  100.00% {
+    stroke-dashoffset: 0;
+  }
+}
+.role-3 {
+  animation: role-3 24s ease-out infinite;
+}
+@keyframes role-4 {
+  0.00% {
+    opacity: 0;
+  }
+  5.62% {
+    opacity: 0;
+  }
+  6.25% {
+    opacity: 1;
+  }
+  100.00% {
+    opacity: 1;
+  }
+}
+.role-4 {
+  animation: role-4 24s ease-in-out infinite;
+}
+@keyframes role-5 {
+  0.00% {
+    opacity: 0;
+    transform: translate(7px, -3px) rotate(18deg) scale(0.6);
+  }
+  6.04% {
+    opacity: 0;
+    transform: translate(7px, -3px) rotate(18deg) scale(0.6);
+  }
+  6.67% {
+    opacity: 1;
+    transform: translate(7px, -3px) rotate(18deg) scale(1);
+  }
+  8.12% {
+    opacity: 1;
+    transform: translate(-6px, 3px) rotate(-14deg);
+  }
+  9.58% {
+    opacity: 1;
+    transform: translate(6px, 2.5px) rotate(10deg);
+  }
+  10.83% {
+    opacity: 1;
+    transform: translate(-4px, -3px) rotate(-8deg);
+  }
+  11.88% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0) scale(1.35, 0.7);
+  }
+  12.50% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.85, 1.2);
+  }
+  13.12% {
+    opacity: 1;
+    transform: none;
+  }
+  100.00% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.role-5 {
+  animation: role-5 24s cubic-bezier(0.5, 0, 0.3, 1) infinite;
+}
+@keyframes role-6 {
+  0.00% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  17.50% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  19.38% {
+    opacity: 1;
+    transform: none;
+  }
+  35.42% {
+    opacity: 1;
+    transform: none;
+  }
+  37.08% {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  100.00% {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+}
+.role-6 {
+  animation: role-6 24s ease-in-out infinite;
+}
+@keyframes role-7 {
+  0.00% {
+    stroke-dashoffset: 1;
+  }
+  19.58% {
+    stroke-dashoffset: 1;
+  }
+  21.88% {
+    stroke-dashoffset: 0;
+  }
+  100.00% {
+    stroke-dashoffset: 0;
+  }
+}
+.role-7 {
+  animation: role-7 24s ease-out infinite;
+}
+@keyframes role-8 {
+  0.00% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.7);
+  }
+  22.08% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.7);
+  }
+  22.92% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.8);
+  }
+  25.21% {
+    opacity: 0.9;
+    transform: translate(3px, -5px) scale(1);
+  }
+  25.83% {
+    opacity: 0;
+    transform: translate(4px, -7px) scale(1);
+  }
+  100.00% {
+    opacity: 0;
+    transform: translate(4px, -7px) scale(1);
+  }
+}
+.role-8 {
+  animation: role-8 24s ease-out infinite;
+}
+@keyframes role-9 {
+  0.00% {
+    opacity: 0;
+  }
+  21.88% {
+    opacity: 0;
+  }
+  22.50% {
+    opacity: 1;
+  }
+  26.67% {
+    opacity: 1;
+  }
+  27.08% {
+    opacity: 0;
+  }
+  100.00% {
+    opacity: 0;
+  }
+}
+.role-9 {
+  animation: role-9 24s ease-in-out infinite;
+}
+@keyframes role-10 {
+  0.00% {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  23.96% {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  24.38% {
+    opacity: 1;
+    transform: translateX(-26px);
+  }
+  26.46% {
+    opacity: 1;
+    transform: translateX(-3px);
+  }
+  26.88% {
+    opacity: 0;
+    transform: translateX(0) scale(0.4);
+  }
+  100.00% {
+    opacity: 0;
+    transform: translateX(0) scale(0.4);
+  }
+}
+.role-10 {
+  animation: role-10 24s cubic-bezier(0.5, 0, 0.6, 1) infinite;
+}
+@keyframes role-11 {
+  0.00% {
+    opacity: 0;
+    transform: scaleY(0.2);
+  }
+  26.88% {
+    opacity: 0;
+    transform: scaleY(0.2);
+  }
+  27.50% {
+    opacity: 1;
+    transform: scaleY(1.25);
+  }
+  28.12% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  100.00% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+.role-11 {
+  animation: role-11 24s ease-in-out infinite;
+}
+@keyframes role-12 {
+  0.00% {
+    transform: none;
+  }
+  26.67% {
+    transform: none;
+  }
+  27.08% {
+    transform: translateY(-2.5px) rotate(-4deg);
+  }
+  27.58% {
+    transform: translateY(0) rotate(3deg);
+  }
+  28.12% {
+    transform: none;
+  }
+  100.00% {
+    transform: none;
+  }
+}
+.role-12 {
+  animation: role-12 24s ease-in-out infinite;
+}
+@keyframes role-13 {
+  0.00% {
+    opacity: 0.15;
+  }
+  28.12% {
+    opacity: 0.15;
+  }
+  28.54% {
+    opacity: 1;
+  }
+  28.96% {
+    opacity: 0.2;
+  }
+  29.38% {
+    opacity: 1;
+  }
+  29.79% {
+    opacity: 0.2;
+  }
+  30.21% {
+    opacity: 1;
+  }
+  100.00% {
+    opacity: 1;
+  }
+}
+.role-13 {
+  animation: role-13 24s ease-in-out infinite;
+}
+@keyframes role-14 {
+  0.00% {
+    opacity: 0.15;
+  }
+  28.33% {
+    opacity: 0.15;
+  }
+  28.75% {
+    opacity: 0.2;
+  }
+  29.17% {
+    opacity: 1;
+  }
+  29.58% {
+    opacity: 0.2;
+  }
+  30.00% {
+    opacity: 1;
+  }
+  30.42% {
+    opacity: 1;
+  }
+  100.00% {
+    opacity: 1;
+  }
+}
+.role-14 {
+  animation: role-14 24s ease-in-out infinite;
+}
+@keyframes role-15 {
+  0.00% {
+    opacity: 0;
+    transform: translateX(-4px) scale(0.8);
+  }
+  30.62% {
+    opacity: 0;
+    transform: translateX(-4px) scale(0.8);
+  }
+  31.46% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  32.08% {
+    opacity: 1;
+    transform: none;
+  }
+  100.00% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.role-15 {
+  animation: role-15 24s ease-in-out infinite;
+}
+@keyframes role-16 {
+  0.00% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  37.08% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  38.96% {
+    opacity: 1;
+    transform: none;
+  }
+  52.92% {
+    opacity: 1;
+    transform: none;
+  }
+  54.58% {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  100.00% {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+}
+.role-16 {
+  animation: role-16 24s ease-in-out infinite;
+}
+@keyframes role-17 {
+  0.00% {
+    stroke-dashoffset: 1;
+  }
+  39.38% {
+    stroke-dashoffset: 1;
+  }
+  41.46% {
+    stroke-dashoffset: 0;
+  }
+  100.00% {
+    stroke-dashoffset: 0;
+  }
+}
+.role-17 {
+  animation: role-17 24s ease-out infinite;
+}
+@keyframes role-18 {
+  0.00% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  41.04% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  41.67% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100.00% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.role-18 {
+  animation: role-18 24s ease-in-out infinite;
+}
+@keyframes role-19 {
+  0.00% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  41.46% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  42.08% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100.00% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.role-19 {
+  animation: role-19 24s ease-in-out infinite;
+}
+@keyframes role-20 {
+  0.00% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  41.88% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  42.50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100.00% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.role-20 {
+  animation: role-20 24s ease-in-out infinite;
+}
+@keyframes role-21 {
+  0.00% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  42.71% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  43.12% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  44.79% {
+    opacity: 1;
+    transform: translateX(29px);
+  }
+  48.12% {
+    opacity: 1;
+    transform: translateX(29px);
+  }
+  49.79% {
+    opacity: 1;
+    transform: translateX(74px);
+  }
+  50.21% {
+    opacity: 0;
+    transform: translateX(74px) scale(1.8);
+  }
+  100.00% {
+    opacity: 0;
+    transform: translateX(74px) scale(1.8);
+  }
+}
+.role-21 {
+  animation: role-21 24s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes role-22 {
+  0.00% {
+    background: #ffffff;
+    transform: none;
+  }
+  44.79% {
+    background: #ffffff;
+    transform: none;
+  }
+  45.00% {
+    background: #e0564f;
+    transform: scale(1.35);
+  }
+  45.42% {
+    background: #e0564f;
+    transform: translateX(-1.5px) scale(1.35);
+  }
+  45.83% {
+    background: #e0564f;
+    transform: translateX(1.5px) scale(1.35);
+  }
+  46.25% {
+    background: #e0564f;
+    transform: translateX(-1px) scale(1.2);
+  }
+  47.29% {
+    background: #e0564f;
+    transform: scale(1.1);
+  }
+  47.92% {
+    background: #17a07f;
+    transform: scale(1.3);
+  }
+  48.54% {
+    background: #17a07f;
+    transform: none;
+  }
+  100.00% {
+    background: #17a07f;
+    transform: none;
+  }
+}
+.role-22 {
+  animation: role-22 24s linear infinite;
+}
+@keyframes role-23 {
+  0.00% {
+    color: #4a4f68;
+  }
+  44.92% {
+    color: #4a4f68;
+  }
+  45.00% {
+    color: #e0564f;
+  }
+  47.71% {
+    color: #e0564f;
+  }
+  47.92% {
+    color: #17a07f;
+  }
+  100.00% {
+    color: #17a07f;
+  }
+}
+.role-23 {
+  animation: role-23 24s step-end infinite;
+}
+@keyframes role-24 {
+  0.00% {
+    background: #ffffff;
+    transform: none;
+  }
+  49.79% {
+    background: #ffffff;
+    transform: none;
+  }
+  50.21% {
+    background: #11875a;
+    transform: scale(1.5);
+  }
+  51.04% {
+    background: #11875a;
+    transform: none;
+  }
+  100.00% {
+    background: #11875a;
+    transform: none;
+  }
+}
+.role-24 {
+  animation: role-24 24s ease-in-out infinite;
+}
+@keyframes role-25 {
+  0.00% {
+    color: #4a4f68;
+  }
+  50.00% {
+    color: #4a4f68;
+  }
+  50.21% {
+    color: #11875a;
+  }
+  100.00% {
+    color: #11875a;
+  }
+}
+.role-25 {
+  animation: role-25 24s step-end infinite;
+}
+@keyframes role-26 {
+  0.00% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  54.58% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  56.46% {
+    opacity: 1;
+    transform: none;
+  }
+  97.92% {
+    opacity: 1;
+    transform: none;
+  }
+  100.00% {
+    opacity: 0;
+    transform: none;
+  }
+}
+.role-26 {
+  animation: role-26 24s ease-in-out infinite;
+}
+@keyframes role-27 {
+  0.00% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  57.29% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  57.63% {
+    opacity: 1;
+    transform: translateY(-16px);
+  }
+  58.71% {
+    opacity: 1;
+    transform: translateY(0) scale(1.08, 0.82);
+  }
+  59.21% {
+    opacity: 1;
+    transform: translateY(-1px) scale(0.97, 1.06);
+  }
+  59.71% {
+    opacity: 1;
+    transform: none;
+  }
+  100.00% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.role-27 {
+  animation: role-27 24s cubic-bezier(0.45, 0, 0.4, 1) infinite;
+}
+@keyframes role-28 {
+  0.00% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  59.17% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  59.50% {
+    opacity: 1;
+    transform: translateY(-16px);
+  }
+  60.58% {
+    opacity: 1;
+    transform: translateY(0) scale(1.08, 0.82);
+  }
+  61.08% {
+    opacity: 1;
+    transform: translateY(-1px) scale(0.97, 1.06);
+  }
+  61.58% {
+    opacity: 1;
+    transform: none;
+  }
+  100.00% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.role-28 {
+  animation: role-28 24s cubic-bezier(0.45, 0, 0.4, 1) infinite;
+}
+@keyframes role-29 {
+  0.00% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  61.04% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  61.38% {
+    opacity: 1;
+    transform: translateY(-16px);
+  }
+  62.46% {
+    opacity: 1;
+    transform: translateY(0) scale(1.08, 0.82);
+  }
+  62.96% {
+    opacity: 1;
+    transform: translateY(-1px) scale(0.97, 1.06);
+  }
+  63.46% {
+    opacity: 1;
+    transform: none;
+  }
+  100.00% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.role-29 {
+  animation: role-29 24s cubic-bezier(0.45, 0, 0.4, 1) infinite;
+}
+@keyframes role-30 {
+  0.00% {
+    stroke-dashoffset: 140;
+  }
+  70.21% {
+    stroke-dashoffset: 140;
+  }
+  72.92% {
+    stroke-dashoffset: 0;
+  }
+  100.00% {
+    stroke-dashoffset: 0;
+  }
+}
+.role-30 {
+  animation: role-30 24s ease-out infinite;
+}
+@keyframes role-31 {
+  0.00% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  63.12% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  63.54% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  66.04% {
+    opacity: 1;
+    transform: translateY(25px);
+  }
+  66.67% {
+    opacity: 1;
+    transform: translateY(25px) scale(1.5);
+  }
+  67.08% {
+    opacity: 1;
+    transform: translateY(25px);
+  }
+  69.58% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  70.21% {
+    opacity: 0;
+    transform: translateY(0) scale(1.6);
+  }
+  100.00% {
+    opacity: 0;
+    transform: translateY(0) scale(1.6);
+  }
+}
+.role-31 {
+  animation: role-31 24s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes role-32 {
+  0.00% {
+    background: #db4b7f;
+  }
+  66.25% {
+    background: #db4b7f;
+  }
+  66.67% {
+    background: #11875a;
+  }
+  100.00% {
+    background: #11875a;
+  }
+}
+.role-32 {
+  animation: role-32 24s step-end infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .role-1,
+  .role-2,
+  .role-3,
+  .role-4,
+  .role-5,
+  .role-6,
+  .role-7,
+  .role-8,
+  .role-9,
+  .role-10,
+  .role-11,
+  .role-12,
+  .role-13,
+  .role-14,
+  .role-15,
+  .role-16,
+  .role-17,
+  .role-18,
+  .role-19,
+  .role-20,
+  .role-21,
+  .role-22,
+  .role-23,
+  .role-24,
+  .role-25,
+  .role-26,
+  .role-27,
+  .role-28,
+  .role-29,
+  .role-30,
+  .role-31,
+  .role-32 {
+    animation: none;
+  }
+  .role-26,
+  .role-27,
+  .role-28,
+  .role-29 {
+    /* !important: these start hidden through inline styles */
+    opacity: 1 !important;
+    transform: none;
+  }
+  .role-30 {
+    stroke-dashoffset: 0;
+  }
+}

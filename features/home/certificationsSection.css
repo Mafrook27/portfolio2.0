@@ -1,0 +1,62 @@
+/* Certificates: a doodle, the name, who issued it and the year, with dashed lines between them. */
+/* Doodles are drawn at 64x48. A phone shows them a little larger. */
+.cert-art {
+  height: 66px;
+}
+
+.cert-art > * {
+  display: block;
+  transform: scale(1.375);
+  transform-origin: top center;
+}
+
+.cert-grid::before,
+.cert-grid::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+/* Phone: a 2 by 2 grid, split by one line each way. */
+.cert-grid::before {
+  left: 50%;
+  top: 14px;
+  bottom: 14px;
+  border-left: 1.5px dashed rgba(60, 40, 30, 0.16);
+}
+
+.cert-grid::after {
+  top: 50%;
+  left: 8px;
+  right: 8px;
+  border-top: 1.5px dashed rgba(60, 40, 30, 0.16);
+}
+
+/* Desktop: one row of four, split by three lines. */
+@media (min-width: 1024px) {
+  .cert-art {
+    height: 48px;
+  }
+
+  .cert-art > * {
+    transform: none;
+  }
+
+  .cert-grid::before {
+    left: 25%;
+    right: 25%;
+    top: 18px;
+    bottom: 18px;
+    border-left: 1.5px dashed rgba(60, 40, 30, 0.16);
+    border-right: 1.5px dashed rgba(60, 40, 30, 0.16);
+  }
+
+  .cert-grid::after {
+    top: 18px;
+    bottom: 18px;
+    left: 50%;
+    right: auto;
+    border-top: 0;
+    border-left: 1.5px dashed rgba(60, 40, 30, 0.16);
+  }
+}

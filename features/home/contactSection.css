@@ -1,0 +1,64 @@
+/* Get in touch: the envelope is 354px wide on a phone and drawn larger on desktop. */
+.contact-envelope {
+  width: min(354px, 100%);
+  margin: 0 auto;
+}
+
+.contact-way {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #4a4f68;
+}
+
+.contact-way-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(17, 135, 90, 0.12);
+  border: 1.5px solid rgba(17, 135, 90, 0.45);
+  color: var(--green);
+  transition: transform 0.2s ease;
+}
+
+.contact-way-icon.is-main {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+  box-shadow: 0 10px 20px -8px rgba(17, 135, 90, 0.55);
+}
+
+.contact-way:hover .contact-way-icon {
+  transform: translateY(-2px);
+}
+
+@media (min-width: 1024px) {
+  .contact-envelope {
+    width: 100%;
+    height: 534px;
+    transition: transform 0.4s cubic-bezier(0.3, 0.7, 0.3, 1);
+  }
+
+  .contact-envelope:hover {
+    transform: translateY(-8px) rotate(-1deg);
+  }
+
+  .contact-envelope-scale {
+    width: 354px;
+    margin: 0 auto;
+    transform: scale(1.36);
+    transform-origin: top center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-envelope {
+    transition: none;
+  }
+}
