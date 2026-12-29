@@ -1,14 +1,12 @@
-import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, useLocation, Link } from 'react-router-dom';
 import { ArrowUp } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 
-// Layout chrome
+// Layout
 import { Header } from './components/layout/Header';
 import { MenuPanel } from './components/layout/MenuPanel';
 import { Footer } from './components/layout/Footer';
-import { FlyingPaperRocket } from './components/ui/FlyingPaperRocket';
-import { ScrollProgress } from './components/ui/ScrollProgress';
 import { ResumeModal } from './features/home/ResumeModal';
 import { SearchOverlay } from './features/search/SearchOverlay';
 
@@ -17,8 +15,6 @@ import { HomePage } from './features/home/HomePage';
 
 // Providers
 import { LanguageProvider } from './context/LanguageContext';
-import { ThemeProvider } from './context/ThemeContext';
-import { PerformanceProvider } from './context/PerformanceContext';
 import { UiProvider, type UiContextType } from './context/UiContext';
 
 // Content pages are code-split so the home bundle stays light
@@ -28,20 +24,17 @@ const BlogListPage = lazy(() => import('./features/blog/BlogListPage'));
 const BlogPostPage = lazy(() => import('./features/blog/BlogPostPage'));
 
 const PageLoader = () => (
-  <div className="min-h-screen flex items-center justify-center">
-    <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-ink-soft/60 animate-pulse">
-      Loading…
-    </p>
+  <div className="flex min-h-screen items-center justify-center">
+    <p className="handwritten animate-pulse text-2xl text-ink-soft/70">loading…</p>
   </div>
 );
 
 const NotFoundPage = () => (
-  <main className="min-h-screen flex flex-col items-center justify-center px-6 text-center">
-    <p className="marker text-3xl text-clay">404 — this note isn't on the desk.</p>
-    <Link
-      to="/"
-      className="mt-6 text-xs font-bold uppercase tracking-wider text-ink-soft hover:text-clay transition-colors"
-    >
+  <main className="flex min-h-[70vh] flex-col items-center justify-center px-6 pt-24 text-center">
+    <p className="section-kicker">404</p>
+    <h1 className="section-title">This page isn't here.</h1>
+    <p className="mt-3 text-[15px] text-ink-soft">The link may be old, or the address has a typo.</p>
+    <Link to="/" className="btn-primary mt-7">
       ← Back home
     </Link>
   </main>
@@ -69,24 +62,13 @@ const AppShell = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
-  const [chromeHidden, setChromeHidden] = useState(false);
-  const chromeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { pathname } = useLocation();
 
-  // Temporarily hides the navbar while interacting with in-section navs
-  const pulseChromeHidden = () => {
-    setChromeHidden(true);
-    if (chromeTimeoutRef.current) clearTimeout(chromeTimeoutRef.current);
-    chromeTimeoutRef.current = setTimeout(() => setChromeHidden(false), 2500);
-  };
-
+  // Only flips once, when the page passes 600px, so scrolling does not re-render the app
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
+    const handleScroll = () => setScrolled(window.scrollY > 600);
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      if (chromeTimeoutRef.current) clearTimeout(chromeTimeoutRef.current);
-    };
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   // Global Ctrl/Cmd+K search shortcut
@@ -106,27 +88,16 @@ const AppShell = () => {
     setMenuOpen(false);
   }, [pathname]);
 
-  const uiValue: UiContextType = {
-    setResumeOpen,
-    setSearchOpen,
-    setMenuOpen,
-    chromeHidden,
-    pulseChromeHidden,
-  };
+  const uiValue: UiContextType = { setResumeOpen, setSearchOpen, setMenuOpen };
 
   return (
     <UiProvider value={uiValue}>
-      <div className="min-h-screen bg-paper text-ink selection:bg-clay selection:text-white transition-colors duration-300">
-        <FlyingPaperRocket />
-        {pathname === '/' && <ScrollProgress />}
-
+      <div className="page-glow min-h-screen overflow-x-clip text-ink selection:bg-[var(--green)] selection:text-white">
         <Header
-          scrolled={scrolled}
           menuOpen={menuOpen}
           setMenuOpen={setMenuOpen}
           setIsResumeOpen={setResumeOpen}
           setIsSearchOpen={setSearchOpen}
-          hideNavbar={chromeHidden}
         />
 
         <AnimatePresence>
@@ -156,17 +127,15 @@ const AppShell = () => {
         <AnimatePresence>
           {scrolled && (
             <motion.button
-              initial={{ opacity: 0, scale: 0.8, y: 50 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.8, y: 50 }}
-              whileHover={{ scale: 1.1, y: -4 }}
-              whileTap={{ scale: 0.9 }}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 16 }}
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              className="fixed bottom-6 right-6 z-50 bg-card border border-line text-ink-soft hover:text-clay rounded-full shadow-lg p-3.5 flex items-center justify-center hover:bg-paper-2 transition-all cursor-pointer"
-              aria-label="Scroll to top"
-              title="Scroll to Top"
+              className="icon-button fixed end-5 bottom-5 z-40 size-11"
+              aria-label="Back to top"
+              title="Back to top"
             >
-              <ArrowUp size={16} />
+              <ArrowUp size={17} />
             </motion.button>
           )}
         </AnimatePresence>
@@ -181,15 +150,11 @@ const AppShell = () => {
 
 const App = () => {
   return (
-    <PerformanceProvider>
-      <ThemeProvider>
-        <LanguageProvider>
-          <BrowserRouter>
-            <AppShell />
-          </BrowserRouter>
-        </LanguageProvider>
-      </ThemeProvider>
-    </PerformanceProvider>
+    <LanguageProvider>
+      <BrowserRouter>
+        <AppShell />
+      </BrowserRouter>
+    </LanguageProvider>
   );
 };
 

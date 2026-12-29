@@ -20,7 +20,7 @@ export const PromptDetailPage: React.FC = () => {
           </p>
         ) : (
           <>
-            <p className="marker text-2xl text-clay">Couldn't find that prompt in the drawer.</p>
+            <p className="handwritten text-2xl text-clay">Couldn't find that prompt in the drawer.</p>
             <Link
               to="/prompts"
               className="mt-6 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ink-soft hover:text-clay transition-colors"
@@ -55,7 +55,7 @@ export const PromptDetailPage: React.FC = () => {
         <p className="text-[9px] font-mono font-bold uppercase tracking-[0.2em] text-ink-soft/60">
           {prompt.category || 'General'}
         </p>
-        <h1 className="mt-2 font-sans font-black text-2xl sm:text-3xl text-ink tracking-tight leading-tight">
+        <h1 className="mt-2 font-extrabold text-2xl sm:text-3xl text-ink tracking-tight leading-tight">
           {prompt.title}
         </h1>
         {prompt.summary && <p className="mt-3 text-sm text-ink-soft leading-relaxed">{prompt.summary}</p>}

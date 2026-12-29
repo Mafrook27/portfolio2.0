@@ -26,7 +26,7 @@ export const BlogPostPage: React.FC = () => {
           </p>
         ) : (
           <>
-            <p className="marker text-2xl text-clay">This page seems to have fallen off the desk.</p>
+            <p className="handwritten text-2xl text-clay">This page seems to have fallen off the desk.</p>
             <Link
               to="/blog"
               className="mt-6 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ink-soft hover:text-clay transition-colors"
@@ -50,14 +50,16 @@ export const BlogPostPage: React.FC = () => {
 
       <header className="mt-5 mb-8 pb-8 border-b border-dashed border-line">
         <div className="flex flex-wrap items-center gap-3 text-[10px] font-mono font-bold uppercase tracking-widest text-ink-soft/60">
-          <span className="marker text-base normal-case tracking-normal text-clay">{formatDate(post.date)}</span>
+          <span className="handwritten text-base normal-case tracking-normal text-clay">
+            {formatDate(post.date)}
+          </span>
           <span className="h-3 w-px bg-line"></span>
           <span className="flex items-center gap-1">
             <Clock size={10} />
             {post.readingMinutes} min read
           </span>
         </div>
-        <h1 className="mt-3 font-sans font-black text-2xl sm:text-4xl text-ink tracking-tight leading-tight">
+        <h1 className="mt-3 font-extrabold text-2xl sm:text-4xl text-ink tracking-tight leading-tight">
           {post.title}
         </h1>
         {post.tags.length > 0 && (
@@ -85,7 +87,7 @@ export const BlogPostPage: React.FC = () => {
         >
           <ArrowLeft size={12} /> All posts
         </Link>
-        <p className="marker text-lg text-clay">— mafrook</p>
+        <p className="handwritten text-lg text-clay">— mafrook</p>
       </footer>
     </main>
   );

@@ -19,10 +19,8 @@ export const BlogListPage: React.FC = () => {
     <main className="max-w-3xl mx-auto px-6 pt-28 sm:pt-32 pb-20 min-h-screen" dir="ltr">
       {/* Page heading */}
       <header className="mb-10 sm:mb-14">
-        <p className="text-[10px] font-mono font-bold uppercase tracking-[0.25em] text-ink-soft/60 mb-2">
-          Personal notes
-        </p>
-        <h1 className="font-sans font-black text-3xl sm:text-4xl text-ink tracking-tight">
+        <p className="section-kicker">Personal notes</p>
+        <h1 className="font-extrabold text-3xl sm:text-4xl text-ink tracking-tight">
           Blog<span className="text-clay">.</span>
         </h1>
         <p className="mt-3 text-sm text-ink-soft max-w-md leading-relaxed">
@@ -36,7 +34,9 @@ export const BlogListPage: React.FC = () => {
 
       {/* Post list */}
       {entries.length === 0 && !loading && (
-        <p className="marker text-xl text-ink-soft text-center py-16">Nothing written yet — check back soon!</p>
+        <p className="handwritten text-xl text-ink-soft text-center py-16">
+          Nothing written yet — check back soon!
+        </p>
       )}
 
       <div className="space-y-5">
@@ -44,10 +44,12 @@ export const BlogListPage: React.FC = () => {
           <Link
             key={post.slug}
             to={`/blog/${post.slug}`}
-            className="desk-card group block rounded-xl p-5 sm:p-6 hover:-translate-y-0.5 transition-transform"
+            className="soft-card group block rounded-xl p-5 sm:p-6 hover:-translate-y-0.5 transition-transform"
           >
             <div className="flex items-center gap-3 text-[10px] font-mono font-bold uppercase tracking-widest text-ink-soft/60">
-              <span className="marker text-sm normal-case tracking-normal text-clay">{formatDate(post.date)}</span>
+              <span className="handwritten text-sm normal-case tracking-normal text-clay">
+                {formatDate(post.date)}
+              </span>
               <span className="h-3 w-px bg-line"></span>
               <span className="flex items-center gap-1">
                 <Clock size={10} />
