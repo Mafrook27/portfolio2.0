@@ -31,7 +31,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({ pretitle, title 
           whileInView={{ opacity: 1, x: 0, rotate: -3 }}
           viewport={{ once: true, amount: 0.6 }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="font-handwriting text-clay text-lg sm:text-xl leading-none mb-4 select-none"
+          className="font-handwriting text-clay text-lg sm:text-xl leading-none mb-9 select-none"
         >
           {pretitle}
         </motion.p>

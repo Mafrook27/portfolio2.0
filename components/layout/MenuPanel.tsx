@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Eye, Download, Phone, Sun, Moon, Terminal, PenLine, User, Briefcase, Mail } from 'lucide-react';
+import { Eye, Download, Sun, Moon, Terminal, PenLine, User, Briefcase, Mail } from 'lucide-react';
 import { resume } from '../../lib/resume';
 import { getHireCopy } from '../../features/home/hireCopy';
 import { socialLinks } from '../../lib/data';
@@ -99,12 +99,12 @@ export const MenuPanel: React.FC<MenuPanelProps> = ({ setMenuOpen, setIsResumeOp
           })}
         </div>
 
-        {/* Resume — view / download / contact */}
+        {/* Resume — view / download */}
         <div className="mt-3 pt-3 border-t border-dashed border-line">
           <p className="text-[9px] font-mono font-bold uppercase tracking-[0.2em] text-ink-soft/50 mb-2 px-1">
             {t.resume}
           </p>
-          <div className="grid grid-cols-3 gap-1.5">
+          <div className="grid grid-cols-2 gap-1.5">
             <button
               onClick={() => {
                 close();
@@ -125,16 +125,6 @@ export const MenuPanel: React.FC<MenuPanelProps> = ({ setMenuOpen, setIsResumeOp
               <Download size={13} />
               PDF
             </a>
-            <a
-              href="https://wa.me/918925661541"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={close}
-              className="flex flex-col items-center gap-1 py-2.5 rounded-lg border border-line bg-paper-2 text-ink-soft text-[9px] font-bold uppercase tracking-wider active:scale-95 hover:text-clay transition-all"
-            >
-              <Phone size={13} />
-              Contact
-            </a>
           </div>
         </div>
 
@@ -149,7 +139,7 @@ export const MenuPanel: React.FC<MenuPanelProps> = ({ setMenuOpen, setIsResumeOp
             {theme === 'dark' ? 'Light' : 'Dark'}
           </button>
           <div className="flex gap-1.5">
-            {socialLinks.map((link) => (
+            {socialLinks.filter((link) => link.name.toLowerCase() !== 'whatsapp').map((link) => (
               <a
                 key={link.name}
                 href={link.link}
