@@ -3,6 +3,7 @@ import { Mail, Copy, Check, Phone, Linkedin, Download, Clock } from 'lucide-reac
 import { SectionHeading } from '../../components/ui/SectionHeading';
 import { PhysicalCard } from '../../components/ui/PhysicalCard';
 import { Reveal } from '../../components/ui/Reveal';
+import { EmailLink } from '../../components/ui/EmailLink';
 import { useLanguage } from '../../context/LanguageContext';
 import { useTheme } from '../../context/ThemeContext';
 import { resume } from '../../lib/resume';
@@ -23,7 +24,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ handleCopyEmail,
     'flex items-center gap-3 p-3 bg-paper-2 border border-line rounded-sm text-ink hover:text-clay hover:border-clay transition-all';
 
   return (
-    <section id="contact" className="py-24 sm:py-32 bg-paper relative overflow-hidden">
+    <section id="contact" className="pt-24 pb-12 sm:pt-32 sm:pb-16 bg-paper relative overflow-hidden">
       <div className="container mx-auto px-6 md:px-12 relative z-10 max-w-3xl">
         <SectionHeading pretitle={c.contactPretitle} title={c.contactTitle} />
 
@@ -47,13 +48,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ handleCopyEmail,
 
               {/* Primary: email */}
               <div className="flex flex-col sm:flex-row gap-3 mb-4">
-                <a
-                  href={`mailto:${CONTACT_EMAIL}`}
+                <EmailLink
+                  email={CONTACT_EMAIL}
                   className="flex-1 flex items-center gap-3 px-4 py-3 bg-clay hover:brightness-110 text-white rounded-sm shadow-md transition-all"
                 >
                   <Mail size={16} />
                   <span className="text-sm font-semibold break-all">{CONTACT_EMAIL}</span>
-                </a>
+                </EmailLink>
                 <button
                   onClick={handleCopyEmail}
                   className="flex items-center justify-center gap-2 px-4 py-3 bg-card border border-line text-ink-soft hover:text-clay hover:border-clay rounded-sm text-xs font-bold uppercase tracking-wider transition-all cursor-pointer"

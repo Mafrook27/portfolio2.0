@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { usePerformance } from '../../context/PerformanceContext';
 import { FileText, MapPin, ArrowRight } from 'lucide-react';
@@ -10,11 +10,18 @@ import { PhysicalCard } from '../../components/ui/PhysicalCard';
 
 interface HeroSectionProps {
   setIsResumeOpen: (open: boolean) => void;
-  currentRoleIndex: number;
   roles: string[];
 }
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ setIsResumeOpen, currentRoleIndex, roles }) => {
+export const HeroSection: React.FC<HeroSectionProps> = ({ setIsResumeOpen, roles }) => {
+  // The role ticker lives here, so only the hero re-renders every 4 seconds
+  // (before, the whole page re-rendered each tick, which caused scroll stutter).
+  const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setCurrentRoleIndex((i) => (i + 1) % roles.length), 4000);
+    return () => clearInterval(id);
+  }, [roles.length]);
+
   const { language, t, isRtl } = useLanguage();
   const { theme } = useTheme();
 

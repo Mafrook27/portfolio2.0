@@ -189,8 +189,8 @@ export const SkillsSection: React.FC = () => {
       </div>
 
       {/* Atmospheric lighting orbs */}
-      <div className="absolute top-1/4 right-0 w-[350px] h-[350px] bg-paper-2 blur-[90px] rounded-full pointer-events-none -translate-y-1/2 translate-x-1/3 opacity-30" />
-      <div className="absolute bottom-1/4 left-0 w-[350px] h-[350px] bg-paper-2 blur-[90px] rounded-full pointer-events-none translate-y-1/2 -translate-x-1/3 opacity-30" />
+      <div className="hidden lg:block absolute top-1/4 right-0 w-[350px] h-[350px] bg-paper-2 blur-[90px] rounded-full pointer-events-none -translate-y-1/2 translate-x-1/3 opacity-30" />
+      <div className="hidden lg:block absolute bottom-1/4 left-0 w-[350px] h-[350px] bg-paper-2 blur-[90px] rounded-full pointer-events-none translate-y-1/2 -translate-x-1/3 opacity-30" />
 
       <div className="container mx-auto px-4 sm:px-6 md:px-12 relative z-10 max-w-6xl">
         <SectionHeading pretitle={t.skillsPretitle} title={t.skillsTitle} />
@@ -203,7 +203,7 @@ export const SkillsSection: React.FC = () => {
             return (
               <PhysicalCard
                 key={category.id}
-                className="p-6 bg-card border border-line rounded-[4px] relative flex flex-col justify-between min-h-[220px] select-none"
+                className="p-6 bg-card border border-line rounded-[4px] relative flex flex-col sm:justify-between sm:min-h-[220px] select-none"
                 style={{
                   rotate: `${category.restingRotation}deg`,
                   boxShadow: isDark
@@ -311,7 +311,7 @@ export const SkillsSection: React.FC = () => {
                         }}
                         whileTap={{ scale: 0.97 }}
                         transition={{ type: "spring", stiffness: 400, damping: 16 }}
-                        className="inline-flex items-center gap-2 py-1.5 px-3 bg-paper/90 dark:bg-card border border-line rounded-[3px] select-none cursor-pointer relative"
+                        className="inline-flex items-center gap-2 py-1.5 px-3 bg-paper/90 dark:bg-paper-2 border border-line rounded-[3px] select-none cursor-pointer relative"
                         style={{
                           rotate: `${chipRotation}deg`,
                           boxShadow: isDark

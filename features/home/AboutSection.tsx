@@ -32,7 +32,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
   return (
     <section id="about" className="py-24 sm:py-32 bg-paper border-b border-line relative overflow-hidden">
       {/* Background paper texture accents */}
-      <div className="absolute top-1/4 left-10 w-80 h-80 bg-paper-2 rounded-full blur-[100px] pointer-events-none opacity-50"></div>
+      <div className="hidden lg:block absolute top-1/4 left-10 w-80 h-80 bg-paper-2 rounded-full blur-[100px] pointer-events-none opacity-50"></div>
 
       {/* Hand-drawn pencil sketch highlight circle around Card 1 area */}
       <div className="absolute bottom-[8%] left-[2%] pointer-events-none opacity-[0.07] dark:opacity-[0.02] text-clay -z-10 select-none hidden sm:block">

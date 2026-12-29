@@ -169,7 +169,7 @@ export const CertificationsSection: React.FC<{ onNavInteraction?: () => void }> 
     <section id="certifications" className="py-24 sm:py-32 bg-paper relative overflow-hidden border-b border-line">
       {/* Desk Grid Pattern */}
       <div className="absolute inset-0 bg-[linear-gradient(rgba(46,42,36,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(46,42,36,0.05)_1px,transparent_1px)] bg-[size:48px_48px] pointer-events-none opacity-40"></div>
-      <div className="absolute top-1/4 right-0 w-80 h-80 bg-paper-2 rounded-full blur-[100px] pointer-events-none opacity-50"></div>
+      <div className="hidden lg:block absolute top-1/4 right-0 w-80 h-80 bg-paper-2 rounded-full blur-[100px] pointer-events-none opacity-50"></div>
 
       {/* Flying Paper Rocket in Certifications Section */}
       <div className="absolute top-[12%] right-[10%] pointer-events-none opacity-[0.08] dark:opacity-[0.03] text-clay rotate-[-15deg] hidden md:block">

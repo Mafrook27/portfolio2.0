@@ -194,7 +194,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ totalExp }
   return (
     <section id="experience" className="py-24 sm:py-32 bg-paper relative overflow-hidden border-b border-line">
       {/* Background radial soft light */}
-      <div className="absolute top-10 right-10 w-72 h-72 bg-paper-2 rounded-full blur-[100px] pointer-events-none opacity-40"></div>
+      <div className="hidden lg:block absolute top-10 right-10 w-72 h-72 bg-paper-2 rounded-full blur-[100px] pointer-events-none opacity-40"></div>
       
       {/* Flying Paper Rocket in Experience Section */}
       <div className="absolute top-[12%] right-[8%] pointer-events-none opacity-[0.08] dark:opacity-[0.03] text-clay rotate-[12deg] hidden md:block">

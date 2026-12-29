@@ -20,18 +20,27 @@
    warm accents (coral, leaf, sky, mustard tape) stay vivid and readable.
    Checked contrast on --card: ink 15:1, ink-soft 8:1, clay 7:1, denim 8:1. */
 .dark, [data-theme="dark"] {
-  --paper: #111318;
-  --paper-2: #0b0d11;
-  --card: #1a1d24;
-  --ink: #f4eee3;
-  --ink-soft: #b3ada3;
-  --olive: #a5cf6e;
-  --olive-deep: #d3ebb0;
+  /* Three clear layers: page (darkest) < card < raised chips/tiles (lightest),
+     so every card and every tile stands apart from what's behind it. */
+  --paper: #101218;
+  --card: #1c202b;
+  --paper-2: #2b3140;
+  --ink: #f4efe6;
+  --ink-soft: #bdb7ad;
+  --olive: #a6d36f;
+  --olive-deep: #d6edb3;
   --clay: #ff8a5c;
-  --denim: #72b4ff;
-  --tape: #d9b94e;
-  --line: rgba(244, 238, 227, 0.1);
-  --shadow: rgba(0, 0, 0, 0.6);
+  --denim: #74b6ff;
+  --tape: #e3c45a;
+  --line: rgba(255, 255, 255, 0.13);
+  --shadow: rgba(0, 0, 0, 0.55);
+  color-scheme: dark;
+}
+
+:root {
+  /* Tell the browser this page has its own light AND dark design, so phones
+     don't "force dark" the light page (that made it muddy brown). */
+  color-scheme: light;
 }
 
 @theme {
@@ -67,25 +76,45 @@
 }
 
 /* Custom styles for that physical paper / desk background */
+html {
+  /* Only html carries the page colour, so the fixed texture layer below
+     (body::before) shows through instead of being painted over. */
+  background-color: var(--paper);
+}
+
 html, body {
   font-family: "Sora", system-ui, sans-serif;
-  background-color: var(--paper);
   color: var(--ink);
-  background-image: 
-    radial-gradient(ellipse at 10% -10%, rgba(255, 255, 255, 0.22), transparent 45%),
-    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.015) 0px, rgba(0, 0, 0, 0.015) 1px, transparent 1px, transparent 3px);
-  background-attachment: fixed;
-  transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease;
+  transition: background-color 300ms ease, color 300ms ease;
   overflow-x: hidden;
 }
 
-.dark body {
-  /* Soft coral and sky glows behind the paper, like a desk lamp at night */
+/* Paper texture + lamp glow live on one fixed layer behind the page. The
+   browser paints it once and just keeps it in place while you scroll, which
+   is much cheaper than "background-attachment: fixed" on the body. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background-image:
-    radial-gradient(60rem 38rem at 0% -8%, rgba(255, 138, 92, 0.11), transparent 60%),
-    radial-gradient(52rem 40rem at 105% 35%, rgba(114, 180, 255, 0.08), transparent 60%),
-    radial-gradient(48rem 36rem at 20% 110%, rgba(165, 207, 110, 0.06), transparent 60%),
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.012) 0px, rgba(255, 255, 255, 0.012) 1px, transparent 1px, transparent 3px);
+    radial-gradient(ellipse at 10% -10%, rgba(255, 255, 255, 0.22), transparent 45%),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.015) 0px, rgba(0, 0, 0, 0.015) 1px, transparent 1px, transparent 3px);
+}
+
+.dark body::before {
+  /* Soft coral and sky glows, like a desk lamp at night */
+  background-image:
+    radial-gradient(60rem 38rem at 0% -8%, rgba(255, 138, 92, 0.12), transparent 60%),
+    radial-gradient(52rem 40rem at 105% 35%, rgba(116, 182, 255, 0.09), transparent 60%),
+    radial-gradient(48rem 36rem at 20% 110%, rgba(166, 211, 111, 0.06), transparent 60%);
+}
+
+/* Dark cards: a faint top highlight and a deeper shadow lift them off the page */
+.dark .desk-card {
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 12px 28px -10px rgba(0, 0, 0, 0.6);
 }
 
 /* Let the glows show through the full-width page sections in dark mode */

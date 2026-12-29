@@ -3,6 +3,7 @@ import { Check, Mail, FileText, Briefcase, Layers } from 'lucide-react';
 import { SectionHeading } from '../../components/ui/SectionHeading';
 import { PhysicalCard } from '../../components/ui/PhysicalCard';
 import { Reveal } from '../../components/ui/Reveal';
+import { EmailLink } from '../../components/ui/EmailLink';
 import { useLanguage } from '../../context/LanguageContext';
 import { useTheme } from '../../context/ThemeContext';
 import { getHireCopy, CONTACT_EMAIL } from './hireCopy';
@@ -19,7 +20,6 @@ export const WorkWithMeSection: React.FC<WorkWithMeSectionProps> = ({ setIsResum
   const { theme } = useTheme();
   const c = getHireCopy(language);
   const tapeClass = `tape tape-sm ${theme === 'dark' ? 'tape-dark' : ''}`;
-  const briefHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(c.agencySubject)}`;
 
   return (
     <section id="work-with-me" className="py-24 sm:py-32 bg-paper border-b border-line relative overflow-hidden">
@@ -58,13 +58,15 @@ export const WorkWithMeSection: React.FC<WorkWithMeSectionProps> = ({ setIsResum
                   </ul>
                 </div>
 
-                <a
-                  href={briefHref}
+                <EmailLink
+                  email={CONTACT_EMAIL}
+                  subject={c.agencySubject}
+                  body={'Hi Mafrook,\n\nProject:\nWhat you need from me:\nTimeline:\nBudget (rough is fine):\n'}
                   className="inline-flex items-center gap-2 px-5 py-2.5 bg-clay hover:brightness-110 text-white font-semibold text-xs tracking-widest uppercase rounded-sm shadow-md hover:-translate-y-0.5 transition-all"
                 >
                   <Mail size={14} />
                   <span>{c.agencyCta}</span>
-                </a>
+                </EmailLink>
               </PhysicalCard>
             </div>
 

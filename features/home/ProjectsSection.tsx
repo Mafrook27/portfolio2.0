@@ -114,7 +114,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ hideNavbar }) 
   return (
     <section id="projects" className="py-24 sm:py-32 bg-paper relative overflow-hidden border-b border-line">
       {/* Decorative background light */}
-      <div className="absolute top-1/3 left-1/4 w-[700px] h-[700px] bg-paper-2 rounded-full blur-[120px] pointer-events-none opacity-40"></div>
+      <div className="hidden lg:block absolute top-1/3 left-1/4 w-[700px] h-[700px] bg-paper-2 rounded-full blur-[120px] pointer-events-none opacity-40"></div>
       
       {/* Hand-drawn double circle highlight in background of projects */}
       <div className="absolute bottom-[20%] right-[3%] pointer-events-none opacity-[0.06] dark:opacity-[0.02] text-denim rotate-[-22deg] hidden lg:block select-none">

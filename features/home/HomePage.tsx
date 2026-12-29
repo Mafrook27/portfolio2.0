@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 
 import { HeroSection } from './HeroSection';
 import { AboutSection } from './AboutSection';
@@ -46,15 +46,7 @@ const calculateTotalExperience = () => {
 export const HomePage: React.FC = () => {
   const { setResumeOpen, chromeHidden, pulseChromeHidden } = useUi();
   const [copiedEmail, setCopiedEmail] = useState(false);
-  const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
 
-  // Dynamic role ticker
-  useEffect(() => {
-    const roleInterval = setInterval(() => {
-      setCurrentRoleIndex((prev) => (prev + 1) % roles.length);
-    }, 4000);
-    return () => clearInterval(roleInterval);
-  }, []);
 
   const handleCopyEmail = async () => {
     try {
@@ -71,7 +63,7 @@ export const HomePage: React.FC = () => {
 
   return (
     <>
-      <HeroSection setIsResumeOpen={setResumeOpen} currentRoleIndex={currentRoleIndex} roles={roles} />
+      <HeroSection setIsResumeOpen={setResumeOpen} roles={roles} />
 
       <main>
         <AboutSection
