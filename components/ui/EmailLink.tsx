@@ -8,19 +8,30 @@ interface EmailLinkProps {
   subject?: string;
   body?: string;
   className?: string;
+  'aria-label'?: string;
   children: React.ReactNode;
 }
 
 // A mailto link that never fails silently. Some phones and in-app browsers
 // (opening the site from LinkedIn, WhatsApp or another app) ignore mailto
 // links, so we also copy the address and say so in a small note.
-export const EmailLink: React.FC<EmailLinkProps> = ({ email, subject, body, className, children }) => {
+export const EmailLink: React.FC<EmailLinkProps> = ({
+  email,
+  subject,
+  body,
+  className,
+  'aria-label': ariaLabel,
+  children,
+}) => {
   const [note, setNote] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  useEffect(() => () => {
-    if (timer.current) clearTimeout(timer.current);
-  }, []);
+  useEffect(
+    () => () => {
+      if (timer.current) clearTimeout(timer.current);
+    },
+    [],
+  );
 
   const params = new URLSearchParams();
   if (subject) params.set('subject', subject);
@@ -47,7 +58,7 @@ export const EmailLink: React.FC<EmailLinkProps> = ({ email, subject, body, clas
 
   return (
     <>
-      <a href={href} onClick={handleClick} className={className}>
+      <a href={href} onClick={handleClick} className={className} aria-label={ariaLabel}>
         {children}
       </a>
       {typeof document !== 'undefined' &&
