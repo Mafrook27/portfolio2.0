@@ -1,50 +1,27 @@
 @import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Caveat:wght@500;600;700&display=swap');
 @import "tailwindcss";
 
-/* Tailwind's dark: classes follow the site's own theme switch (the .dark class
-   on <html>), not the phone's system setting. Before this, dark: styles kicked
-   in whenever the phone was in dark mode, even on the light theme. */
-@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --paper: #ede7dc;
-  --paper-2: #e4dccc;
-  --card: #f7f3ea;
-  --ink: #2e2a24;
-  --ink-soft: #5b554a;
-  --olive: #5f6b4e;
-  --olive-deep: #3f4636;
-  --clay: #b5674a;
-  --denim: #3e5c74;
-  --tape: #d9cb8f;
-  --line: rgba(46, 42, 36, 0.14);
-  --shadow: rgba(46, 42, 36, 0.28);
-}
+  /* Light only: warm paper, herb green, pink and mint accents, navy ink. */
+  --paper: #f3eee9;
+  --paper-2: #ece5dc;
+  --card: #fffcf6;
+  --ink: #1e2340;
+  --ink-soft: #5b6178;
+  --olive: #17a07f;
+  --olive-deep: #0e6f4a;
+  --clay: #11875a;
+  --denim: #db4b7f;
+  --tape: #f6de9e;
+  --line: rgba(30, 35, 64, 0.12);
+  --shadow: rgba(60, 40, 30, 0.28);
 
-/* Dark mode: "desk at night". A cool ink-navy base instead of brown, so the
-   warm accents (coral, leaf, sky, mustard tape) stay vivid and readable.
-   Checked contrast on --card: ink 15:1, ink-soft 8:1, clay 7:1, denim 8:1. */
-.dark, [data-theme="dark"] {
-  /* Three clear layers: page (darkest) < card < raised chips/tiles (lightest),
-     so every card and every tile stands apart from what's behind it. */
-  --paper: #101218;
-  --card: #1c202b;
-  --paper-2: #2b3140;
-  --ink: #f4efe6;
-  --ink-soft: #bdb7ad;
-  --olive: #a6d36f;
-  --olive-deep: #d6edb3;
-  --clay: #ff8a5c;
-  --denim: #74b6ff;
-  --tape: #e3c45a;
-  --line: rgba(255, 255, 255, 0.13);
-  --shadow: rgba(0, 0, 0, 0.55);
-  color-scheme: dark;
-}
-
-:root {
-  /* Tell the browser this page has its own light AND dark design, so phones
-     don't "force dark" the light page (that made it muddy brown). */
+  --green: #11875a;
+  --pink: #db4b7f;
+  --mint: #17a07f;
+  --navy: #1e2340;
+  --paper-sheet: #fffcf4;
   color-scheme: light;
 }
 
@@ -80,213 +57,178 @@
   --color-nobel-cream: var(--paper-2);
 }
 
-/* Custom styles for that physical paper / desk background */
 html {
-  /* Only html carries the page colour, so the fixed texture layer below
-     (body::before) shows through instead of being painted over. */
   background-color: var(--paper);
+  scroll-behavior: smooth;
 }
 
-html, body {
+html,
+body {
   font-family: "Sora", system-ui, sans-serif;
   color: var(--ink);
-  transition: background-color 300ms ease, color 300ms ease;
   overflow-x: hidden;
 }
 
-/* Paper texture + lamp glow live on one fixed layer behind the page. The
-   browser paints it once and just keeps it in place while you scroll, which
-   is much cheaper than "background-attachment: fixed" on the body. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Soft pink and mint glows behind every page. They sit on the page itself
+   (not a fixed layer), so the browser paints them once and only scrolls them. */
+.page-glow {
   background-image:
-    radial-gradient(ellipse at 10% -10%, rgba(255, 255, 255, 0.22), transparent 45%),
-    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.015) 0px, rgba(0, 0, 0, 0.015) 1px, transparent 1px, transparent 3px);
+    radial-gradient(70% 900px at 92% 0, rgba(248, 170, 194, 0.95), transparent 70%),
+    radial-gradient(70% 900px at 0 100%, rgba(150, 228, 200, 0.92), transparent 70%);
 }
 
-.dark body::before {
-  /* Soft coral and sky glows, like a desk lamp at night */
-  background-image:
-    radial-gradient(60rem 38rem at 0% -8%, rgba(255, 138, 92, 0.12), transparent 60%),
-    radial-gradient(52rem 40rem at 105% 35%, rgba(116, 182, 255, 0.09), transparent 60%),
-    radial-gradient(48rem 36rem at 20% 110%, rgba(166, 211, 111, 0.06), transparent 60%);
+@media (max-width: 767px) {
+  .page-glow {
+    background-image:
+      radial-gradient(75% 520px at 100% 0, rgba(248, 170, 194, 0.95), transparent 72%),
+      radial-gradient(80% 520px at 0 38%, rgba(150, 228, 200, 0.85), transparent 72%),
+      radial-gradient(80% 520px at 100% 72%, rgba(248, 170, 194, 0.8), transparent 72%),
+      radial-gradient(85% 520px at 0 100%, rgba(150, 228, 200, 0.95), transparent 72%);
+  }
 }
 
-/* Dark cards: a faint top highlight and a deeper shadow lift them off the page */
-.dark .desk-card {
-  border-color: rgba(255, 255, 255, 0.1);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 12px 28px -10px rgba(0, 0, 0, 0.6);
+/* A light grain for paper surfaces (folder, notes, letter). It is a tiny SVG
+   tile, decoded once and repeated. */
+.paper-grain {
+  background-color: var(--paper-sheet);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .33 0 0 0 0 .2 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Let the glows show through the full-width page sections in dark mode */
-.dark header.bg-paper,
-.dark section.bg-paper,
-.dark footer.bg-paper {
-  background-color: transparent;
-}
-
-/* Coral buttons: dark text keeps them readable (white on coral is too faint) */
-.dark .bg-clay.text-white,
-.dark .bg-accent.text-white,
-.dark .bg-clay .text-white,
-.dark .bg-accent .text-white {
-  color: #1b120c;
-}
-
-/* Handwriting Accents */
-.marker, .handwritten {
+.handwritten {
   font-family: "Caveat", cursive;
-  font-weight: 600;
+  font-weight: 700;
 }
 
-/* Base Physical Cards with Alternate Resting Rotations and Elevate-on-Hover */
-.desk-card {
+/* Pauses every animation inside a section while it is off screen.
+   See lib/usePlayWhenVisible.ts. */
+.is-paused,
+.is-paused * {
+  animation-play-state: paused !important;
+}
+
+/* ---------------------------------------------------------------------------
+   Shared pieces of the design
+--------------------------------------------------------------------------- */
+.section-kicker {
+  margin: 0 0 4px;
+  font-family: "Caveat", cursive;
+  font-size: 20px;
+  color: var(--green);
+}
+
+.section-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+@media (min-width: 1024px) {
+  .section-kicker {
+    margin-bottom: 6px;
+    font-size: 26px;
+  }
+  .section-title {
+    font-size: 40px;
+  }
+}
+
+.btn-primary,
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--green);
+  color: #fff;
+  box-shadow: 0 12px 24px -10px rgba(17, 135, 90, 0.5);
+}
+
+.btn-outline {
+  background: #fff;
+  border: 1.5px solid var(--green);
+  color: var(--green);
+}
+
+.btn-primary:hover,
+.btn-outline:hover {
+  transform: translateY(-2px);
+}
+
+@media (min-width: 1024px) {
+  .btn-primary,
+  .btn-outline {
+    height: 52px;
+    padding: 0 26px;
+    font-size: 15px;
+  }
+}
+
+/* White round buttons with a soft shadow (search, menu, language). */
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid rgba(30, 35, 64, 0.12);
+  box-shadow: 0 1px 2px rgba(30, 35, 64, 0.12), 0 8px 18px -8px rgba(30, 35, 64, 0.38);
+  cursor: pointer;
+}
+
+/* A frosted card used for skills and projects. No blur, so scrolling stays cheap. */
+.soft-card {
   position: relative;
-  background-color: var(--card);
-  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgba(255, 253, 249, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 18px 40px -18px rgba(70, 40, 60, 0.28);
+}
+
+.soft-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
   border-radius: 8px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03), 0 4px 12px rgba(0, 0, 0, 0.04);
-  transition: border-color 280ms ease,
-              background-color 280ms ease,
-              box-shadow 280ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  overflow: visible !important;
-  isolation: isolate;
-}
-
-.desk-card:hover, .desk-card:focus-visible {
-  border-color: var(--clay);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.02), 
-              0 16px 28px rgba(0, 0, 0, 0.05), 
-              0 32px 48px -12px rgba(0, 0, 0, 0.08);
-}
-
-.desk-card.taped-card:hover, .desk-card.taped-card:focus-visible {
-  border-color: var(--line);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03), 0 4px 12px rgba(0, 0, 0, 0.04);
-}
-
-/* Reusable Clay Card styled to map nicely to the physical card tokens */
-.clay-card {
-  background-color: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  box-shadow: 0 10px 22px -10px var(--shadow);
-  transition: all 220ms ease;
-}
-
-.clay-card:hover {
-  transform: translateY(-4px) rotate(0.5deg);
-  border-color: var(--clay);
-  box-shadow: 0 18px 36px -12px var(--shadow);
-}
-
-/* Simplified Bubble Recess */
-.clay-bubble {
-  background-color: var(--paper-2);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-}
-
-/* Washi Tape Strip */
-.tape {
-  position: absolute;
-  top: -20px;
-  left: 50%;
-  transform: translate(-50%) rotate(-3deg);
-  width: 140px;
-  height: 40px;
-  background: linear-gradient(180deg, rgba(217, 203, 143, 0.94), rgba(201, 184, 116, 0.88));
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
-  opacity: 0.9;
-  z-index: 20;
-}
-
-.tape::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(115deg, rgba(255,255,255,0.35) 0 2px, transparent 2px 8px);
-}
-
-.tape-sm {
-  width: 90px;
-  height: 28px;
-  top: -14px;
-  transform: translate(-50%) rotate(2deg);
-}
-
-.tape-dark {
-  background: linear-gradient(180deg, rgba(217, 185, 78, 0.86), rgba(190, 158, 52, 0.8));
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
-}
-
-/* Realistic Push Pins */
-.card-pin {
-  position: absolute;
-  top: -16px;
-  left: 50%;
-  transform: translateX(-50%) rotate(6deg);
-  width: 24px;
-  height: 30px;
-  z-index: 30;
-  pointer-events: none;
-  filter: drop-shadow(2px 5px 3px var(--shadow));
-}
-
-.pin-clay { color: var(--clay); }
-.pin-olive { color: var(--olive); }
-.pin-denim { color: var(--denim); }
-.pin-tape { color: var(--tape); }
-
-/* Polaroid Aesthetic Photo Frame */
-.polaroid {
-  background-color: #fdfcf8;
-  border: 1px solid rgba(46, 42, 36, 0.12);
-  padding: 14px 14px 20px;
-  box-shadow: 0 16px 36px -12px var(--shadow);
-  transform: rotate(3deg);
-  width: 100%;
-  max-width: 330px;
-  border-radius: 2px;
-  transition: transform 300ms ease, box-shadow 300ms ease;
-}
-
-.dark .polaroid {
-  /* A real photo print stays light, even on a dark desk */
-  background-color: #ece6da;
-  border-color: rgba(0, 0, 0, 0.2);
-}
-
-.dark .polaroid .polaroid-caption {
-  color: #4a453d;
-}
-
-.polaroid:hover {
-  transform: rotate(3deg);
-  box-shadow: 0 16px 36px -12px var(--shadow);
-}
-
-.polaroid-caption {
-  font-family: "Caveat", cursive;
-  font-size: 1.35rem;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 12px -6px rgba(70, 40, 60, 0.25);
+  font-size: 12px;
   font-weight: 600;
-  color: var(--ink-soft);
-  text-align: center;
+  color: var(--ink);
+  white-space: nowrap;
 }
 
-/* Section Header Tilted Chip */
-.section-head-chip {
-  display: inline-block;
-  background-color: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  padding: 12px 28px;
-  box-shadow: 0 8px 16px -6px var(--shadow);
-  transform: rotate(-1.5deg);
+/* Washi tape. Torn ends come from the clip path. */
+.tape-strip {
+  position: absolute;
+  z-index: 2;
+  height: 20px;
+  width: 64px;
+  background-image:
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.35) 0 2px, transparent 2px 8px),
+    linear-gradient(180deg, rgba(217, 203, 143, 0.94), rgba(201, 184, 116, 0.88));
+  opacity: 0.92;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  clip-path: polygon(0% 8%, 4% 0%, 8% 10%, 92% 0%, 96% 9%, 100% 10%, 100% 90%, 96% 100%, 92% 91%, 8% 100%, 4% 90%, 0% 92%);
 }
 
 /* ---------------------------------------------------------------------------
@@ -403,7 +345,7 @@ body::before {
 }
 .md-prose tr:last-child td { border-bottom: none; }
 
-/* Syntax highlighting — theme-token based, works in light & dark */
+/* Syntax highlighting, from the theme tokens */
 .hljs-body { color: var(--ink); }
 .hljs-comment, .hljs-quote { color: var(--ink-soft); opacity: 0.75; font-style: italic; }
 .hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-section, .hljs-meta { color: var(--clay); font-weight: 600; }
@@ -446,13 +388,120 @@ body::before {
     box-shadow: none !important;
     background: white !important;
   }
-  .fixed, .bg-stone-900\/60, .bg-stone-50, button, a, .shrink-0, .scrollbar-thin {
+  .fixed, button, a, .shrink-0 {
     display: none !important;
   }
 }
 
 
-/* Scroll progress strip at the top of the page */
-.scroll-tape {
-  background: linear-gradient(90deg, var(--clay), var(--tape) 55%, var(--denim));
+/* Project cards look like photos pinned to the page. */
+.project-card {
+  border-radius: 3px;
+  box-shadow:
+    0 1px 1px rgba(40, 25, 30, 0.1),
+    0 8px 16px -6px rgba(60, 30, 40, 0.22),
+    0 26px 40px -22px rgba(60, 30, 40, 0.4);
+}
+
+/* ---------------------------------------------------------------------------
+   Navigation bar: a pill that fades while you scroll (see useFadeWhileScrolling)
+--------------------------------------------------------------------------- */
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 560px;
+  padding: 8px 10px 8px 18px;
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 18px 40px -18px rgba(70, 40, 60, 0.28);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+[dir='rtl'] .site-nav {
+  padding: 8px 18px 8px 10px;
+}
+
+.site-nav.is-away:not(.is-menu-open) {
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+}
+
+.nav-link {
+  display: block;
+  padding: 6px 2px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--green);
+}
+
+@media (min-width: 1024px) {
+  .site-nav {
+    width: auto;
+    max-width: none;
+    gap: 22px;
+    padding: 8px 8px 8px 22px;
+    border-color: rgba(60, 40, 30, 0.08);
+    box-shadow: 0 14px 30px -18px rgba(60, 40, 30, 0.35);
+  }
+
+  [dir='rtl'] .site-nav {
+    padding: 8px 22px 8px 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav {
+    transition: none;
+  }
+}
+
+.footer-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 12px -6px rgba(70, 40, 60, 0.25);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.footer-icon:hover {
+  color: var(--green);
+  transform: translateY(-2px);
+}
+
+.coffee-steam {
+  stroke-dasharray: 16;
+  stroke-dashoffset: 16;
+  animation: coffee-steam 1.2s ease-out 1.4s forwards;
+}
+
+.coffee-steam-late {
+  animation-delay: 1.6s;
+}
+
+@keyframes coffee-steam {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coffee-steam {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
 }
