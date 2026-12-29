@@ -1,6 +1,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Caveat:wght@500;600;700&display=swap');
 @import "tailwindcss";
 
+/* Tailwind's dark: classes follow the site's own theme switch (the .dark class
+   on <html>), not the phone's system setting. Before this, dark: styles kicked
+   in whenever the phone was in dark mode, even on the light theme. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --paper: #ede7dc;
   --paper-2: #e4dccc;
