@@ -197,7 +197,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ setIsResumeOpen, curre
                   </div>
 
                   {/* Call to Actions & Social Connections */}
-                  <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-dashed border-line">
+                  <div className="relative z-20 flex flex-wrap items-center gap-4 pt-4 border-t border-dashed border-line">
                     <button 
                       onClick={() => setIsResumeOpen(true)}
                       className="group px-5 py-2.5 bg-clay hover:bg-clay hover:brightness-110 text-white font-semibold text-xs tracking-widest uppercase rounded-sm shadow-md hover:-translate-y-0.5 transition-all flex items-center gap-2 cursor-pointer select-none"

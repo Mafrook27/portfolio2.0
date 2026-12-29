@@ -14,6 +14,9 @@ interface PhysicalCardProps {
   whileHover?: Record<string, unknown>; // Extra framer-motion hover animation
 }
 
+const isTouchDevice =
+  typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia('(hover: none)').matches;
+
 export const PhysicalCard: React.FC<PhysicalCardProps> = ({
   children,
   className = '',
@@ -27,7 +30,10 @@ export const PhysicalCard: React.FC<PhysicalCardProps> = ({
   whileHover,
 }) => {
   const cardRef = useRef<HTMLDivElement>(null);
-  const disabled = tiltRange === 0 || isTaped;
+  // Touch screens get no tilt: there is no hover, and 3D layers (preserve-3d +
+  // translateZ) break tap hit-testing on mobile browsers, which made buttons
+  // inside tilted cards ignore taps.
+  const disabled = tiltRange === 0 || isTaped || isTouchDevice;
 
   // Motion values for normalized mouse pointer (-0.5 to 0.5)
   const x = useMotionValue(0);
@@ -88,21 +94,30 @@ export const PhysicalCard: React.FC<PhysicalCardProps> = ({
       onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      style={{
-        ...style,
-        rotateX: disabled ? 0 : rotateX,
-        rotateY: disabled ? 0 : rotateY,
-        y: disabled ? 0 : springLiftY,
-        transformStyle: 'preserve-3d',
-        perspective: '1000px',
-      }}
+      style={
+        disabled
+          ? style
+          : {
+              ...style,
+              rotateX,
+              rotateY,
+              y: springLiftY,
+              transformStyle: 'preserve-3d',
+              perspective: '1000px',
+            }
+      }
       whileHover={whileHover as any}
       whileTap={disabled ? undefined : { scale: 0.98 }}
     >
-      {/* 3D Parallax Layer for Inner Content */}
-      <div style={{ transform: 'translateZ(15px)', transformStyle: 'preserve-3d' }} className="h-full w-full">
-        {children}
-      </div>
+      {disabled ? (
+        // Flat card: no 3D layer, so every button inside gets its clicks.
+        <div className="h-full w-full">{children}</div>
+      ) : (
+        // 3D parallax layer for inner content (pointer devices only)
+        <div style={{ transform: 'translateZ(15px)', transformStyle: 'preserve-3d' }} className="h-full w-full">
+          {children}
+        </div>
+      )}
     </Component>
   );
 };
