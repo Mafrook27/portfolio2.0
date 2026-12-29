@@ -3,7 +3,7 @@
     "title": "HTML Form Editor",
     "desc": "A drag-and-drop canvas for building company documents and email templates, built from scratch in React and TypeScript with no page-builder package.",
     "github": "https://github.com/Mafrook27/formeditor",
-    "live": "",
+    "live": "https://formeditor-wine.vercel.app/",
     "technologies": ["React", "TypeScript", "Tailwind CSS", "shadcn/ui"],
     "preview": "editor"
   },
@@ -11,7 +11,7 @@
     "title": "AccessVault",
     "desc": "A credential manager with Admin, Manager and Viewer roles. JWT sign-in, bcrypt hashing and an audit log, on Node.js and MongoDB.",
     "github": "https://github.com/Mafrook27/credential_manager-ui",
-    "live": "",
+    "live": "https://credential-manager-ui.vercel.app",
     "technologies": ["React", "Node.js", "Express", "MongoDB", "JWT"],
     "preview": "vault"
   }

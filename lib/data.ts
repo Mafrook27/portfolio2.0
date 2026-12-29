@@ -25,7 +25,7 @@ export interface Project {
   title: string;
   desc: string;
   github: string;
-  /** Only filled in once the live site is known to open. */
+  /** The running app. Leave empty to hide the button. */
   live: string;
   technologies: string[];
   preview: 'editor' | 'vault';
