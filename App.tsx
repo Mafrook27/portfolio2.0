@@ -8,6 +8,7 @@ import { Header } from './components/layout/Header';
 import { MenuPanel } from './components/layout/MenuPanel';
 import { Footer } from './components/layout/Footer';
 import { FlyingPaperRocket } from './components/ui/FlyingPaperRocket';
+import { ScrollProgress } from './components/ui/ScrollProgress';
 import { ResumeModal } from './features/home/ResumeModal';
 import { SearchOverlay } from './features/search/SearchOverlay';
 
@@ -117,6 +118,7 @@ const AppShell = () => {
     <UiProvider value={uiValue}>
       <div className="min-h-screen bg-paper text-ink selection:bg-clay selection:text-white transition-colors duration-300">
         <FlyingPaperRocket />
+        {pathname === '/' && <ScrollProgress />}
 
         <Header
           scrolled={scrolled}

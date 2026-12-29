@@ -222,7 +222,7 @@ export const SkillsSection: React.FC = () => {
                   return (
                     <div
                       key={tIdx}
-                      className={`${tape.className} pointer-events-none z-30 bg-[#ecdcb9] dark:bg-[#594d33] border border-[#dec795] dark:border-[#4d3f22] shadow-[0_3px_6px_rgba(0,0,0,0.22)] overflow-hidden`}
+                      className={`${tape.className} pointer-events-none z-30 bg-[#ecdcb9] dark:bg-[#c9a948]/85 border border-[#dec795] dark:border-[#a88a33] shadow-[0_3px_6px_rgba(0,0,0,0.22)] overflow-hidden`}
                       style={{
                         // Premium jagged edge effect on both ends of the tape strip
                         clipPath: 'polygon(2% 0%, 98% 3%, 100% 15%, 98% 85%, 100% 100%, 95% 97%, 5% 100%, 0% 97%, 2% 85%, 0% 15%)',

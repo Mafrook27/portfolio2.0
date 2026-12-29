@@ -6,7 +6,18 @@
     <title>Mafrook K · Full-Stack Developer (React, Node.js, AWS)</title>
     <meta name="description" content="Mafrook Kuthpudeen, full-stack developer (React, Node.js, TypeScript, AWS) in India. Open to full-time roles and white-label work for agencies." />
     <meta name="author" content="Mafrook Kuthpudeen" />
-    <meta name="theme-color" content="#ede7dc" />
+    <meta name="theme-color" content="#ede7dc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)" />
+    <!-- Apply the saved or system theme before first paint, so dark mode never flashes light -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('portfolio-theme');
+          var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (dark) { document.documentElement.classList.add('dark'); document.documentElement.setAttribute('data-theme', 'dark'); }
+        } catch (e) {}
+      })();
+    </script>
     <link rel="canonical" href="https://mafrook-portfolio.vercel.app/" />
 
     <!-- Link previews (LinkedIn, WhatsApp, Slack, email clients) -->
@@ -45,6 +56,10 @@
       body {
         background-color: #ede7dc;
         color: #2e2a24;
+      }
+      html.dark body {
+        background-color: #111318;
+        color: #f4eee3;
       }
     </style>
   </head>

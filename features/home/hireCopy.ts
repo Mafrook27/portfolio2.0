@@ -23,6 +23,9 @@ export interface HireCopy {
   navContact: string;
 
   caseTitle: string;
+  casePretitle: string;
+  workPretitle: string;
+  contactPretitle: string;
   caseIntro: string;
   caseLabels: { problem: string; fix: string; result: string };
   caseNote: string;
@@ -62,64 +65,67 @@ const en: HireCopy = {
   navContact: 'Contact',
 
   caseTitle: 'Case Notes',
-  caseIntro: 'Three problems from production work — what was wrong, what I changed, and what it fixed.',
-  caseLabels: { problem: 'Problem', fix: 'What I did', result: 'Result' },
+  casePretitle: 'chapter 4 · problems I\'ve solved',
+  workPretitle: 'chapter 6 · how we can work together',
+  contactPretitle: 'the end · say hello',
+  caseIntro: 'Three real problems from my day job, in plain words.',
+  caseLabels: { problem: 'The problem', fix: 'What I did', result: 'What changed' },
   caseNote: 'Company and client details left out on purpose.',
   cases: [
     {
-      title: 'Chat that lagged under load',
-      problem: 'The chat screen slowed down and lagged whenever message activity spiked.',
-      fix: 'Traced it to the whole view re-rendering on every incoming message, then reworked how the chat fetched and updated its data.',
-      result: 'The chat stays responsive at scale, even under heavy message traffic.',
+      title: 'The chat slowed down when it got busy',
+      problem: 'When lots of messages came in at once, the chat screen lagged for customers and support staff.',
+      fix: 'Found that the screen redrew everything for every new message, and changed it to update only what changed.',
+      result: 'The chat stays smooth on busy days.',
       stack: ['React', 'Node.js', 'Twilio'],
     },
     {
-      title: 'An embed other teams had to wire by hand',
-      problem: 'Chat was tightly coupled to the CRM, so every place that used it needed manual wiring between the two systems.',
-      fix: 'Rebuilt it as a self-contained, plug-and-play widget with its own boundary.',
-      result: 'Other teams drop the widget in without the integration overhead.',
+      title: 'Adding the chat took manual work',
+      problem: 'Every time another part of the product needed the chat, someone had to wire it in by hand.',
+      fix: 'Rebuilt the chat as a self-contained widget that plugs straight in.',
+      result: 'Other teams now add it themselves, with no extra setup.',
       stack: ['React', 'TypeScript'],
     },
     {
-      title: 'No view into server health',
-      problem: 'The SMS and chat servers ran without a clear picture of application and server health.',
-      fix: 'Set up monitoring with Prometheus and Grafana for both servers.',
-      result: 'App and server health are tracked on dashboards instead of found out from users.',
+      title: 'No way to see if the servers were healthy',
+      problem: 'The chat and SMS servers had no clear view of how they were doing.',
+      fix: 'Set up health dashboards for both servers.',
+      result: 'The team can see problems on a dashboard, instead of hearing about them from users.',
       stack: ['Prometheus', 'Grafana', 'AWS'],
     },
   ],
 
   workTitle: 'Work With Me',
   agencyTitle: 'For agencies',
-  agencyIntro: 'White-label React and Node.js work for studios that need an extra developer on a project — under your brand, for your client.',
+  agencyIntro: 'Need an extra developer on a client project? I build under your name, and your client only deals with you.',
   agencyServices: [
-    'Custom React front-ends and dashboards, from your design or an existing site',
-    'Node.js / Express APIs, auth, webhooks and third-party integrations (Twilio SMS included)',
-    'Fixing or finishing an existing React / Node app — bugs, slow screens, messy code',
-    'Deploys and monitoring on AWS or DigitalOcean',
+    'Web app screens and dashboards, built from your designs',
+    'The back end: logins, data and connections to other services like SMS or email',
+    'Fixing or finishing an app that is stuck: bugs, slow pages, messy code',
+    'Putting it live on the cloud, and keeping an eye on it',
   ],
   agencyHowTitle: 'How I work',
   agencyHow: [
-    'Your brand, your client — I stay behind the scenes',
-    'Agreed scope and quote before I start',
-    'Code in your repo, with written updates as I go',
+    'Your brand, your client',
+    'Clear scope and price before I start',
+    'Short written updates as I go',
   ],
   agencyCta: 'Send me a brief',
   agencySubject: 'White-label project',
 
   hiringTitle: 'For hiring teams',
-  hiringIntro: 'Looking for my next full-time role.',
+  hiringIntro: 'I\'m looking for my next full-time role.',
   hiringRoles: ['Full-Stack Engineer', 'DevOps Engineer', 'AI Forward Deployed Engineer'],
   hiringPoints: (expLabel) => [
-    `${expLabel} building and maintaining a production React + Node.js platform`,
-    'Comfortable across the stack: UI, APIs, data, deploys and monitoring',
+    `${expLabel} of hands-on work, most of it on a live fintech product`,
+    'I work across the whole app: screens, servers, data and deploys',
     'Remote, hybrid or on-site',
   ],
   hiringCta: 'View resume',
 
   contactTitle: 'Get in Touch',
   contactHeading: 'Have a project or a role in mind?',
-  contactSub: 'Email is the fastest way to reach me. WhatsApp works too.',
+  contactSub: 'Email is the quickest way to reach me. WhatsApp works too.',
   emailLabel: 'Email',
   copyEmail: 'Copy email',
   copied: 'Copied!',
@@ -136,6 +142,9 @@ const de: HireCopy = {
   navContact: 'Kontakt',
 
   caseTitle: 'Fallnotizen',
+  casePretitle: 'Kapitel 4 · gelöste Probleme',
+  workPretitle: 'Kapitel 6 · Zusammenarbeit',
+  contactPretitle: 'zum Schluss · sag hallo',
   caseIntro: 'Drei Probleme aus dem Produktivbetrieb — was falsch war, was ich geändert habe und was es gelöst hat.',
   caseLabels: { problem: 'Problem', fix: 'Was ich tat', result: 'Ergebnis' },
   caseNote: 'Firmen- und Kundendetails bewusst weggelassen.',
@@ -210,6 +219,9 @@ const ar: HireCopy = {
   navContact: 'تواصل',
 
   caseTitle: 'ملاحظات من العمل',
+  casePretitle: 'الفصل ٤ · مشكلات حللتها',
+  workPretitle: 'الفصل ٦ · كيف نعمل معاً',
+  contactPretitle: 'الختام · قل مرحباً',
   caseIntro: 'ثلاث مشكلات من بيئة الإنتاج: ما الخطأ، وما الذي غيّرته، وما الذي أصلحه.',
   caseLabels: { problem: 'المشكلة', fix: 'ما فعلته', result: 'النتيجة' },
   caseNote: 'أُغفلت تفاصيل الشركة والعملاء عمداً.',

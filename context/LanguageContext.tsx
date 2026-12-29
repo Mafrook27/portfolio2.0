@@ -100,9 +100,9 @@ const translations: Record<Language, TranslationDictionary> = {
     downloadCV: "Download CV",
     roles: ["Full-Stack Engineer", "React · Node.js · TypeScript", "APIs & Real-time Chat", "AWS & Monitoring"],
 
-    aboutPretitle: "Introduction",
+    aboutPretitle: "chapter 1 · who I am",
     aboutTitle: "About Me",
-    aboutBio: "Hey! I'm Mafrook, a full-stack developer from Tamil Nadu, India. Day to day I work on a production loan-management platform: moving screens from Angular to React, owning the real-time chat and its Twilio messaging, writing Node.js / Express APIs, and setting up the monitoring that keeps the servers healthy. I like the unglamorous parts: finding out why something is slow, and making it reliable.",
+    aboutBio: "I'm Mafrook, a full-stack developer from Tamil Nadu, India. At work I look after the live chat and text messages (SMS) that customers of a fintech company use, from building new features to keeping them running. I'm also helping rebuild the main product on a newer, faster setup. What I enjoy most: finding out why something is slow or broken, and fixing it so it stays fixed.",
     locationLabel: "Location",
     locationValue: "Mayiladuthurai, Tamilnadu, India",
     educationLabel: "Education",
@@ -112,14 +112,14 @@ const translations: Record<Language, TranslationDictionary> = {
     expYears: "Years",
     expLabel: "Practical Industry Experience",
 
-    card1Title: "Angular → React",
-    card1Desc: "Building dashboards, forms, workflow screens and a canvas-style template editor in a team-wide move from Angular 9 to React 18.",
-    card2Title: "Real-time Chat & SMS",
-    card2Desc: "Own the chat app and its Twilio-based messaging end to end: redesign, performance fixes and day-to-day maintenance.",
-    card3Title: "Deploys & Monitoring",
-    card3Desc: "Set up Prometheus + Grafana for the chat and SMS servers; deploy on AWS EC2 and DigitalOcean with Docker.",
+    card1Title: "Customer messaging",
+    card1Desc: "I run the customer chat and text messages end to end: about 67,000 texts and 4,800 chat messages a month.",
+    card2Title: "Rebuilding the product",
+    card2Desc: "Building dashboards, forms and an email-template editor as the team moves the main product to React.",
+    card3Title: "Keeping it running",
+    card3Desc: "Health dashboards for the servers, plus the security basics: secure logins, input checks and rate limits.",
 
-    skillsPretitle: "Expertise",
+    skillsPretitle: "chapter 2 · my toolbox",
     skillsTitle: "Skills",
     skillsDescLanguages: "Core programming languages for building secure, performant applications.",
     skillsDescFrameworks: "Modern libraries and systems for interactive interfaces and backend logic.",
@@ -128,15 +128,15 @@ const translations: Record<Language, TranslationDictionary> = {
     skillsDescDevOps: "Pipelines, containers, cloud hosting, and monitoring for shipping reliable software.",
     skillsDescAI: "Leveraging advanced LLMs and precision prompting to accelerate software development.",
 
-    expPretitle: "History",
+    expPretitle: "chapter 3 · where I've worked",
     expTitle: "Experience",
     expPresent: "Present",
 
-    projectsPretitle: "Portfolio",
+    projectsPretitle: "chapter 5 · things I've built",
     projectsTitle: "Projects",
     viewCode: "View Code",
 
-    milestonesPretitle: "Verifications",
+    milestonesPretitle: "chapter 7 · what I've studied",
     milestonesTitle: "Certifications",
     verifyLabel: "Verify Certificate",
 

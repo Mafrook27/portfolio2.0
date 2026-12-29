@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { FileText, Printer, Download } from 'lucide-react';
 import { resume } from '../../lib/resume';
@@ -11,7 +11,20 @@ interface ResumeModalProps {
 // Shows the real resume PDF instead of a hand-typed copy, so the site never
 // drifts from the latest resume. The file comes from Google Drive when a
 // Drive id is configured (see lib/resume.ts), otherwise from /resume.pdf.
+type LoadState = 'loading' | 'ready' | 'slow';
+
 export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
+  const [loadState, setLoadState] = useState<LoadState>('loading');
+
+  // If the viewer hasn't loaded after 8 seconds, say so plainly and point to
+  // the buttons that always work.
+  useEffect(() => {
+    if (!isOpen) return;
+    setLoadState('loading');
+    const timer = setTimeout(() => setLoadState((s) => (s === 'loading' ? 'slow' : s)), 8000);
+    return () => clearTimeout(timer);
+  }, [isOpen]);
+
   useEffect(() => {
     document.body.style.overflow = isOpen ? 'hidden' : 'unset';
     return () => {
@@ -66,7 +79,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                 className="px-2.5 py-1.5 text-xs text-text-secondary hover:text-text-primary border border-border-custom hover:border-text-secondary/35 bg-bg-surface rounded-lg transition-all flex items-center gap-1.5 font-medium active:scale-95"
               >
                 <Printer size={12} />
-                <span>Open / Print</span>
+                <span>Open</span>
               </a>
               <a
                 href={resume.downloadUrl}
@@ -91,17 +104,27 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
 
         {/* The PDF itself */}
         <div className="flex-1 bg-bg-neutral/40 relative">
+          {loadState !== 'ready' && (
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center pointer-events-none">
+              {loadState === 'loading' ? (
+                <p className="text-xs font-semibold text-text-secondary animate-pulse">Loading resume…</p>
+              ) : (
+                <>
+                  <p className="text-sm font-semibold text-text-primary">The preview is taking a while.</p>
+                  <p className="text-xs text-text-secondary max-w-xs">
+                    Use <strong>Download PDF</strong> or <strong>Open</strong> above. They always get the latest resume.
+                  </p>
+                </>
+              )}
+            </div>
+          )}
           <iframe
             src={resume.embedUrl}
             title="Mafrook Kuthpudeen — Resume"
             className="absolute inset-0 w-full h-full border-0"
-            loading="lazy"
+            onLoad={() => setLoadState('ready')}
             allow="autoplay"
           />
-          {/* Phones often can't show a PDF inside a page; this stays visible under the frame */}
-          <p className="absolute bottom-3 left-0 right-0 text-center text-[11px] text-text-secondary pointer-events-none sm:hidden">
-            Not showing? Use Open or Download above.
-          </p>
         </div>
       </motion.div>
     </div>

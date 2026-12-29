@@ -18,7 +18,7 @@ export const CaseNotesSection: React.FC = () => {
   return (
     <section id="case-notes" className="py-24 sm:py-32 bg-paper border-b border-line relative overflow-hidden">
       <div className="container mx-auto px-6 md:px-12 relative z-10 max-w-6xl">
-        <SectionHeading pretitle="" title={c.caseTitle} />
+        <SectionHeading pretitle={c.casePretitle} title={c.caseTitle} />
 
         <Reveal delay={0.1}>
           <p className="text-ink-soft text-sm sm:text-base font-light leading-relaxed text-center max-w-2xl mx-auto -mt-6 mb-14">

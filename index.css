@@ -16,19 +16,22 @@
   --shadow: rgba(46, 42, 36, 0.28);
 }
 
+/* Dark mode: "desk at night". A cool ink-navy base instead of brown, so the
+   warm accents (coral, leaf, sky, mustard tape) stay vivid and readable.
+   Checked contrast on --card: ink 15:1, ink-soft 8:1, clay 7:1, denim 8:1. */
 .dark, [data-theme="dark"] {
-  --paper: #2a2620;
-  --paper-2: #23201b;
-  --card: #33302a;
-  --ink: #ede7dc;
-  --ink-soft: #c9c2b4;
-  --olive: #9cae81;
-  --olive-deep: #c9d6b4;
-  --clay: #e39775;
-  --denim: #8fb2cc;
-  --tape: #7a7150;
-  --line: rgba(237, 231, 220, 0.16);
-  --shadow: rgba(0, 0, 0, 0.5);
+  --paper: #111318;
+  --paper-2: #0b0d11;
+  --card: #1a1d24;
+  --ink: #f4eee3;
+  --ink-soft: #b3ada3;
+  --olive: #a5cf6e;
+  --olive-deep: #d3ebb0;
+  --clay: #ff8a5c;
+  --denim: #72b4ff;
+  --tape: #d9b94e;
+  --line: rgba(244, 238, 227, 0.1);
+  --shadow: rgba(0, 0, 0, 0.6);
 }
 
 @theme {
@@ -76,10 +79,28 @@ html, body {
   overflow-x: hidden;
 }
 
-.dark html, .dark body {
-  background-image: 
-    radial-gradient(ellipse at 10% -10%, rgba(255, 255, 255, 0.03), transparent 45%),
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.005) 0px, rgba(255, 255, 255, 0.005) 1px, transparent 1px, transparent 3px);
+.dark body {
+  /* Soft coral and sky glows behind the paper, like a desk lamp at night */
+  background-image:
+    radial-gradient(60rem 38rem at 0% -8%, rgba(255, 138, 92, 0.11), transparent 60%),
+    radial-gradient(52rem 40rem at 105% 35%, rgba(114, 180, 255, 0.08), transparent 60%),
+    radial-gradient(48rem 36rem at 20% 110%, rgba(165, 207, 110, 0.06), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.012) 0px, rgba(255, 255, 255, 0.012) 1px, transparent 1px, transparent 3px);
+}
+
+/* Let the glows show through the full-width page sections in dark mode */
+.dark header.bg-paper,
+.dark section.bg-paper,
+.dark footer.bg-paper {
+  background-color: transparent;
+}
+
+/* Coral buttons: dark text keeps them readable (white on coral is too faint) */
+.dark .bg-clay.text-white,
+.dark .bg-accent.text-white,
+.dark .bg-clay .text-white,
+.dark .bg-accent .text-white {
+  color: #1b120c;
 }
 
 /* Handwriting Accents */
@@ -165,7 +186,8 @@ html, body {
 }
 
 .tape-dark {
-  background: linear-gradient(180deg, rgba(122, 113, 80, 0.94), rgba(100, 92, 65, 0.88));
+  background: linear-gradient(180deg, rgba(217, 185, 78, 0.86), rgba(190, 158, 52, 0.8));
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
 }
 
 /* Realistic Push Pins */
@@ -200,8 +222,13 @@ html, body {
 }
 
 .dark .polaroid {
-  background-color: #33302a;
-  border-color: rgba(237, 231, 220, 0.12);
+  /* A real photo print stays light, even on a dark desk */
+  background-color: #ece6da;
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+.dark .polaroid .polaroid-caption {
+  color: #4a453d;
 }
 
 .polaroid:hover {
@@ -388,4 +415,10 @@ html, body {
   .fixed, .bg-stone-900\/60, .bg-stone-50, button, a, .shrink-0, .scrollbar-thin {
     display: none !important;
   }
+}
+
+
+/* Scroll progress strip at the top of the page */
+.scroll-tape {
+  background: linear-gradient(90deg, var(--clay), var(--tape) 55%, var(--denim));
 }

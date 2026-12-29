@@ -24,7 +24,7 @@ export const WorkWithMeSection: React.FC<WorkWithMeSectionProps> = ({ setIsResum
   return (
     <section id="work-with-me" className="py-24 sm:py-32 bg-paper border-b border-line relative overflow-hidden">
       <div className="container mx-auto px-6 md:px-12 relative z-10 max-w-6xl">
-        <SectionHeading pretitle="" title={c.workTitle} />
+        <SectionHeading pretitle={c.workPretitle} title={c.workTitle} />
 
         <Reveal delay={0.1}>
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-8 items-start">

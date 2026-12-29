@@ -1,13 +1,12 @@
 import React from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { FileText, MapPin, Search, Mail, ArrowRight } from 'lucide-react';
+import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion } from 'framer-motion';
+import { usePerformance } from '../../context/PerformanceContext';
+import { FileText, MapPin, ArrowRight } from 'lucide-react';
 import { getHireCopy } from './hireCopy';
 import { socialLinks } from '../../lib/data';
 import { useLanguage } from '../../context/LanguageContext';
 import { useTheme } from '../../context/ThemeContext';
-import { useUi } from '../../context/UiContext';
 import { PhysicalCard } from '../../components/ui/PhysicalCard';
-import { Reveal } from '../../components/ui/Reveal';
 
 interface HeroSectionProps {
   setIsResumeOpen: (open: boolean) => void;
@@ -18,7 +17,6 @@ interface HeroSectionProps {
 export const HeroSection: React.FC<HeroSectionProps> = ({ setIsResumeOpen, currentRoleIndex, roles }) => {
   const { language, t, isRtl } = useLanguage();
   const { theme } = useTheme();
-  const { setSearchOpen } = useUi();
 
   const getDeskBio = () => {
     if (language === 'de') {
@@ -27,7 +25,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ setIsResumeOpen, curre
     if (language === 'ar') {
       return "أبني وأصون تطبيقات React و Node.js قيد الإنتاج: لوحات تحكم، محادثة فورية، واجهات برمجية، والمراقبة التي تبقيها مستقرة.";
     }
-    return "I build and maintain React and Node.js apps in production: dashboards, real-time chat, APIs, and the monitoring that keeps them healthy.";
+    return "Full-stack developer working in fintech. I build the screens people use, the servers behind them, and I keep it all running.";
   };
 
   const getPills = () => {
@@ -46,14 +44,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ setIsResumeOpen, curre
       ];
     }
     return [
-      { label: "React + TypeScript", color: "var(--clay)" },
-      { label: "Node.js APIs", color: "var(--olive)" },
-      { label: "AWS & Monitoring", color: "var(--denim)" }
+      { label: "Web apps · React", color: "var(--clay)" },
+      { label: "Servers · Node.js", color: "var(--olive)" },
+      { label: "Cloud · AWS", color: "var(--denim)" }
     ];
   };
 
   const pills = getPills();
   const hire = getHireCopy(language);
+
+  // Background doodles drift at different speeds as you scroll (desktop only)
+  const { ecoMode } = usePerformance();
+  const still = useReducedMotion() || ecoMode;
+  const { scrollY } = useScroll();
+  const driftSlow = useTransform(scrollY, [0, 800], [0, still ? 0 : -60]);
+  const driftFast = useTransform(scrollY, [0, 800], [0, still ? 0 : -140]);
+  const driftDown = useTransform(scrollY, [0, 800], [0, still ? 0 : 80]);
 
   return (
     <header className="relative min-h-screen flex flex-col justify-center items-center overflow-hidden bg-paper pt-28 pb-16">
@@ -61,7 +67,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ setIsResumeOpen, curre
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,transparent_0%,var(--paper)_100%)] pointer-events-none"></div>
 
       {/* Hand-drawn Paper Rocket / Paper Airplane Launch sketch */}
-      <div className="absolute top-[18%] left-[8%] pointer-events-none opacity-[0.09] dark:opacity-[0.04] text-clay rotate-[-12deg] hidden md:block">
+      <motion.div style={{ y: driftFast }} className="absolute top-[18%] left-[8%] pointer-events-none opacity-[0.09] dark:opacity-[0.14] text-clay rotate-[-12deg] hidden md:block">
         <svg width="150" height="150" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
           {/* A beautiful hand-sketched paper rocket launching */}
           <path d="M 85 15 L 25 45 L 48 52 L 55 75 Z" />
@@ -74,10 +80,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ setIsResumeOpen, curre
           <path d="M 75 40 L 79 44 M 79 40 L 75 44" strokeWidth="1" />
         </svg>
         <span className="font-handwriting text-[11px] text-clay block -mt-1 ml-4 rotate-[10deg]">launching apps...</span>
-      </div>
+      </motion.div>
 
       {/* Right-side flying paper rocket ascending with a wavy flight path */}
-      <div className="absolute top-[25%] right-[6%] pointer-events-none opacity-[0.09] dark:opacity-[0.04] text-denim rotate-[25deg] hidden lg:block">
+      <motion.div style={{ y: driftSlow }} className="absolute top-[25%] right-[6%] pointer-events-none opacity-[0.09] dark:opacity-[0.14] text-denim rotate-[25deg] hidden lg:block">
         <svg width="130" height="130" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
           {/* Paper airplane body */}
           <path d="M 75 25 L 25 45 L 45 52 L 52 70 Z" />
@@ -89,10 +95,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ setIsResumeOpen, curre
           <circle cx="20" cy="25" r="1" fill="currentColor" />
         </svg>
         <span className="font-handwriting text-[10px] text-denim block ml-4 -mt-2 rotate-[-5deg]">react + node...</span>
-      </div>
+      </motion.div>
 
       {/* Pencil Scratches / Desk Scribble background element */}
-      <div className="absolute bottom-[10%] right-[12%] pointer-events-none opacity-[0.08] dark:opacity-[0.03] text-ink hidden lg:block">
+      <motion.div style={{ y: driftDown }} className="absolute bottom-[10%] right-[12%] pointer-events-none opacity-[0.08] dark:opacity-[0.06] text-ink hidden lg:block">
         <svg width="180" height="110" viewBox="0 0 180 110" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
           {/* Multi-layered messy pencil scribblings / scratches */}
           <path d="M 10 20 L 160 15 M 15 25 L 170 20 M 12 30 L 155 28" />
@@ -106,7 +112,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ setIsResumeOpen, curre
           <circle cx="53" cy="80" r="1" fill="currentColor" />
           <circle cx="67" cy="80" r="1" fill="currentColor" />
         </svg>
-      </div>
+      </motion.div>
 
       <div className="relative z-10 container mx-auto px-6 max-w-6xl w-full">
         <div className="flex flex-col lg:flex-row gap-16 sm:gap-20 lg:gap-16 items-center justify-center">
@@ -159,7 +165,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ setIsResumeOpen, curre
                       </>
                     ) : (
                       <>
-                        Full-stack developer <span className="text-clay font-black">shipping React &amp; Node to production.</span>
+                        I build web apps <span className="text-clay font-black">that real businesses run on.</span>
                       </>
                     )}
                   </h1>
@@ -215,7 +221,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ setIsResumeOpen, curre
                     </a>
 
                     <div className="flex gap-2">
-                      {socialLinks.map((social) => {
+                      {socialLinks.filter((social) => ['github', 'linkedin'].includes(social.name.toLowerCase())).map((social) => {
                         let hoverClasses = "hover:text-clay hover:border-clay hover:bg-paper-2";
                         if (social.name.toLowerCase() === 'github') {
                           hoverClasses = "hover:text-[#24292f] hover:border-[#24292f]/40 hover:bg-[#24292f]/5 dark:hover:text-white dark:hover:border-white/40 dark:hover:bg-white/5";
@@ -237,14 +243,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ setIsResumeOpen, curre
                           </a>
                         );
                       })}
-                      <a 
-                        href="mailto:mafrooktkc@gmail.com"
-                        className="flex items-center justify-center w-10 h-10 bg-card border border-line rounded-sm text-ink-soft hover:text-[#EA4335] hover:border-[#EA4335]/40 hover:bg-[#EA4335]/5 dark:hover:text-[#ff6b5a] dark:hover:border-[#ff6b5a]/40 dark:hover:bg-[#ff6b5a]/5 transition-all shadow-sm"
-                        title="Email mafrooktkc@gmail.com"
-                      >
-                        <Mail size={16} />
-                      </a>
-                    </div>
+                                          </div>
                   </div>
                 </div>
 
@@ -281,7 +280,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ setIsResumeOpen, curre
               {/* Polaroid Frame */}
               <div className="polaroid relative">
 
-                <div className="w-full aspect-square bg-[#eceae1] dark:bg-[#2b2823] rounded-sm overflow-hidden mb-4 border border-line relative group">
+                <div className="w-full aspect-square bg-[#eceae1] dark:bg-[#1f2229] rounded-sm overflow-hidden mb-4 border border-line relative group">
                   <img 
                     src="/1774159206336.jpg" 
                     alt="Mafrook Kuthpudeen" 
@@ -305,26 +304,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ setIsResumeOpen, curre
 
         </div>
 
-        {/* Realistic Desk Search Bar Mockup */}
-        <Reveal className="mt-16 flex justify-center w-full" delay={0.2}>
-          <div className="relative w-full max-w-xl group">
-            <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none text-ink-soft group-focus-within:text-clay transition-colors">
-              <Search size={16} />
-            </div>
-            <input 
-              type="text"
-              placeholder={isRtl ? "ابحث في المستودع، المشاريع والمهارات..." : "Search the vault, projects & skills..."}
-              className="w-full pl-11 pr-24 py-3.5 bg-card border border-line rounded-full shadow-inner text-xs sm:text-sm text-ink placeholder:text-ink-soft/40 focus:outline-none focus:border-clay focus:ring-1 focus:ring-clay transition-all font-sans cursor-pointer"
-              onClick={() => setSearchOpen(true)}
-              readOnly
-            />
-            <div className="absolute inset-y-1.5 right-2 flex items-center">
-              <kbd className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 text-[9px] font-extrabold uppercase bg-paper-2 border border-line text-ink-soft rounded-full shadow-sm font-sans select-none">
-                {isRtl ? 'استكشف' : 'Explore'}
-              </kbd>
-            </div>
-          </div>
-        </Reveal>
+        
 
       </div>
     </header>

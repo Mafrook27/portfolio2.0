@@ -265,7 +265,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ totalExp }
               >
                 {/* 3D Stepper Node: Brass Hollow Grommet */}
                 <div className="absolute left-[-20px] sm:left-[-40px] top-[26px] z-20 flex items-center justify-center -translate-x-1/2">
-                  <div className="w-5 h-5 rounded-full bg-[#ebd99e] dark:bg-[#4a3f25] border-2 border-[#8c7647] dark:border-[#ebd99e]/40 shadow-[inset_0_1px_3px_rgba(0,0,0,0.35),0_2px_4px_rgba(0,0,0,0.2)] flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
+                  <div className="w-5 h-5 rounded-full bg-[#ebd99e] dark:bg-[#d9b94e]/30 border-2 border-[#8c7647] dark:border-[#ebd99e]/40 shadow-[inset_0_1px_3px_rgba(0,0,0,0.35),0_2px_4px_rgba(0,0,0,0.2)] flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
                     {/* Brass Inner Core */}
                     <div className="w-2.5 h-2.5 rounded-full bg-[#3d331a] dark:bg-[#1a150b] shadow-inner" />
                   </div>
@@ -302,7 +302,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ totalExp }
                   
                   {/* Physical Sticky Paper Index Tab for the Date */}
                   <div className="absolute right-4 sm:right-10 -top-[12px] z-20 select-none whitespace-nowrap">
-                    <div className="relative bg-[#fcf8ef] dark:bg-[#2d2922] border-t-4 border-t-[#8c7647] dark:border-t-[#ebd99e] border-x border-b border-line dark:border-[#534938] px-3.5 py-1 rounded-t-[3px] rounded-b-[3px] shadow-[0_2px_6px_rgba(0,0,0,0.08)] transform rotate-[-1deg] group-hover:rotate-[0.5deg] transition-transform duration-300">
+                    <div className="relative bg-[#fcf8ef] dark:bg-[#1f2229] border-t-4 border-t-[#8c7647] dark:border-t-[#ebd99e] border-x border-b border-line dark:border-white/10 px-3.5 py-1 rounded-t-[3px] rounded-b-[3px] shadow-[0_2px_6px_rgba(0,0,0,0.08)] transform rotate-[-1deg] group-hover:rotate-[0.5deg] transition-transform duration-300">
                       
                       <span className="marker text-xs sm:text-sm font-semibold tracking-wide text-[#7a622b] dark:text-[#ebd99e] block pt-0.5">
                         {exp.period}
@@ -319,7 +319,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ totalExp }
                           {exp.role}
                         </h3>
                         <div>
-                          <span className="inline-flex items-center text-[10px] sm:text-xs font-bold text-denim dark:text-[#8fb2cc] uppercase tracking-widest bg-denim/10 dark:bg-denim/25 border border-denim/20 dark:border-denim/30 px-2.5 py-0.5 rounded shadow-sm whitespace-nowrap">
+                          <span className="inline-flex items-center text-[10px] sm:text-xs font-bold text-denim dark:text-denim uppercase tracking-widest bg-denim/10 dark:bg-denim/25 border border-denim/20 dark:border-denim/30 px-2.5 py-0.5 rounded shadow-sm whitespace-nowrap">
                             {exp.company}
                           </span>
                         </div>
@@ -338,7 +338,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ totalExp }
                         animate={{ rotate: isOpen ? 180 : 0 }}
                         transition={{ duration: 0.3, ease: "easeInOut" }}
                         className={`w-9 h-9 rounded-full border border-line flex items-center justify-center text-ink-soft hover:text-ink shrink-0 shadow-sm transition-all duration-200 ${
-                          isOpen ? 'bg-denim/10 border-denim/30 text-denim dark:text-[#8fb2cc]' : 'bg-paper-2/50 hover:bg-paper-2'
+                          isOpen ? 'bg-denim/10 border-denim/30 text-denim dark:text-denim' : 'bg-paper-2/50 hover:bg-paper-2'
                         }`}
                       >
                         <ChevronDown size={16} />

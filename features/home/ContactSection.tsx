@@ -25,7 +25,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ handleCopyEmail,
   return (
     <section id="contact" className="py-24 sm:py-32 bg-paper relative overflow-hidden">
       <div className="container mx-auto px-6 md:px-12 relative z-10 max-w-3xl">
-        <SectionHeading pretitle="" title={c.contactTitle} />
+        <SectionHeading pretitle={c.contactPretitle} title={c.contactTitle} />
 
         <Reveal delay={0.1}>
           <div className="relative">

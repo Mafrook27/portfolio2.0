@@ -13,7 +13,7 @@ import { ContactSection } from './ContactSection';
 import { useUi } from '../../context/UiContext';
 import { experience } from '../../lib/data';
 
-const roles = ['Full-Stack Engineer', 'React · Node.js · TypeScript', 'APIs & Real-time Chat', 'AWS & Monitoring'];
+const roles = ['Full-Stack Developer', 'React · Node.js · AWS', 'Open to new roles'];
 
 const calculateTotalExperience = () => {
   let totalMonths = 0;
@@ -56,10 +56,15 @@ export const HomePage: React.FC = () => {
     return () => clearInterval(roleInterval);
   }, []);
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText('Mafrooktkc@gmail.com');
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2000);
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText('mafrooktkc@gmail.com');
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      // Some browsers block clipboard access; open the mail app instead
+      window.location.href = 'mailto:mafrooktkc@gmail.com';
+    }
   };
 
   const totalExp = calculateTotalExperience();
