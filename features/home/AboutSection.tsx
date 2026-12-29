@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FileText, Download, Check, Mail, Terminal, ShieldCheck, Sparkles } from 'lucide-react';
+import { Code2, MessageSquare, Activity } from 'lucide-react';
 import { SectionHeading } from '../../components/ui/SectionHeading';
 import { useLanguage } from '../../context/LanguageContext';
 import { useTheme } from '../../context/ThemeContext';
@@ -118,7 +118,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
             >
               <PushPin colorClass="pin-clay" />
               <div className="w-8 h-8 rounded bg-clay/10 flex items-center justify-center text-clay mb-3">
-                <Terminal size={15} />
+                <Code2 size={15} />
               </div>
               <h4 className="font-sans font-bold text-ink text-sm uppercase tracking-wider mb-1">{t.card1Title}</h4>
               <p className="text-ink-soft text-xs leading-relaxed font-light">
@@ -134,7 +134,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
             >
               <PushPin colorClass="pin-olive" />
               <div className="w-8 h-8 rounded bg-olive/10 flex items-center justify-center text-olive mb-3">
-                <ShieldCheck size={15} />
+                <MessageSquare size={15} />
               </div>
               <h4 className="font-sans font-bold text-ink text-sm uppercase tracking-wider mb-1">{t.card2Title}</h4>
               <p className="text-ink-soft text-xs leading-relaxed font-light">
@@ -150,7 +150,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
             >
               <PushPin colorClass="pin-denim" />
               <div className="w-8 h-8 rounded bg-denim/10 flex items-center justify-center text-denim mb-3">
-                <Sparkles size={15} />
+                <Activity size={15} />
               </div>
               <h4 className="font-sans font-bold text-ink text-sm uppercase tracking-wider mb-1">{t.card3Title}</h4>
               <p className="text-ink-soft text-xs leading-relaxed font-light">

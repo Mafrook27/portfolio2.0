@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { FileText, Search, Sun, Moon } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { getHireCopy } from '../../features/home/hireCopy';
 import { useLanguage } from '../../context/LanguageContext';
 import { useTheme } from '../../context/ThemeContext';
 
@@ -22,15 +23,18 @@ export const Header: React.FC<HeaderProps> = ({
   setIsSearchOpen,
   hideNavbar,
 }) => {
-  const { t, isRtl } = useLanguage();
+  const { t, isRtl, language } = useLanguage();
+  const hire = getHireCopy(language);
   const { theme, toggleTheme } = useTheme();
   const { pathname } = useLocation();
   const onHome = pathname === '/';
 
   const navLinks = [
     { label: t.about, kind: 'hash' as const, value: '#about' },
+    { label: hire.navWork, kind: 'hash' as const, value: '#work-with-me' },
     { label: t.prompts, kind: 'page' as const, value: '/prompts' },
     { label: t.blog, kind: 'page' as const, value: '/blog' },
+    { label: hire.navContact, kind: 'hash' as const, value: '#contact' },
   ];
 
   return (

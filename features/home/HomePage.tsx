@@ -6,11 +6,14 @@ import { SkillsSection } from './SkillsSection';
 import { ExperienceSection } from './ExperienceSection';
 import { ProjectsSection } from './ProjectsSection';
 import { CertificationsSection } from './CertificationsSection';
+import { CaseNotesSection } from './CaseNotesSection';
+import { WorkWithMeSection } from './WorkWithMeSection';
+import { ContactSection } from './ContactSection';
 
 import { useUi } from '../../context/UiContext';
 import { experience } from '../../lib/data';
 
-const roles = ['UI Engineer', 'Fullstack Engineer', 'Backend Developer', 'Frontend Developer'];
+const roles = ['Full-Stack Engineer', 'React · Node.js · TypeScript', 'APIs & Real-time Chat', 'AWS & Monitoring'];
 
 const calculateTotalExperience = () => {
   let totalMonths = 0;
@@ -74,8 +77,11 @@ export const HomePage: React.FC = () => {
         />
         <SkillsSection />
         <ExperienceSection totalExp={totalExp} />
+        <CaseNotesSection />
         <ProjectsSection hideNavbar={chromeHidden} />
+        <WorkWithMeSection setIsResumeOpen={setResumeOpen} expLabel={totalExp.label} />
         <CertificationsSection onNavInteraction={pulseChromeHidden} />
+        <ContactSection handleCopyEmail={handleCopyEmail} copiedEmail={copiedEmail} />
       </main>
     </>
   );

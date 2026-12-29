@@ -1,7 +1,8 @@
 import React, { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Eye, Download, Phone, Sun, Moon, Terminal, PenLine, User } from 'lucide-react';
+import { Eye, Download, Phone, Sun, Moon, Terminal, PenLine, User, Briefcase, Mail } from 'lucide-react';
+import { getHireCopy } from '../../features/home/hireCopy';
 import { socialLinks } from '../../lib/data';
 import { useLanguage } from '../../context/LanguageContext';
 import { useTheme } from '../../context/ThemeContext';
@@ -14,7 +15,8 @@ interface MenuPanelProps {
 // Floating command-card menu. Anchored under the navbar, floats above the
 // app content instead of replacing the whole screen.
 export const MenuPanel: React.FC<MenuPanelProps> = ({ setMenuOpen, setIsResumeOpen }) => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const hire = getHireCopy(language);
   const { theme, toggleTheme } = useTheme();
   const { pathname } = useLocation();
   const onHome = pathname === '/';
@@ -36,8 +38,10 @@ export const MenuPanel: React.FC<MenuPanelProps> = ({ setMenuOpen, setIsResumeOp
 
   const navItems = [
     { label: t.about, kind: 'hash' as const, value: '#about', icon: User, note: 'Profile intro' },
+    { label: hire.navWork, kind: 'hash' as const, value: '#work-with-me', icon: Briefcase, note: 'Agencies & hiring teams' },
     { label: t.prompts, kind: 'page' as const, value: '/prompts', icon: Terminal, note: 'AI prompt library' },
     { label: t.blog, kind: 'page' as const, value: '/blog', icon: PenLine, note: 'Notes & thoughts' },
+    { label: hire.navContact, kind: 'hash' as const, value: '#contact', icon: Mail, note: 'Email, WhatsApp, LinkedIn' },
   ];
 
   return (

@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FileText, MapPin, Sparkles, Search, Mail } from 'lucide-react';
+import { FileText, MapPin, Search, Mail, ArrowRight } from 'lucide-react';
+import { getHireCopy } from './hireCopy';
 import { socialLinks } from '../../lib/data';
 import { useLanguage } from '../../context/LanguageContext';
 import { useTheme } from '../../context/ThemeContext';
@@ -21,37 +22,38 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ setIsResumeOpen, curre
 
   const getDeskBio = () => {
     if (language === 'de') {
-      return "Willkommen an meinem Schreibtisch. Ich gestalte moderne Frontend-Erlebnisse, entwickle MERN-Anwendungen und dokumentiere meine Reise.";
+      return "Ich baue und betreue React- und Node.js-Apps im Produktivbetrieb: Dashboards, Echtzeit-Chat, APIs und das Monitoring, das sie stabil hält.";
     }
     if (language === 'ar') {
-      return "مرحباً بك في مكتبي. أصمم تجارب واجهات مميزة، أبني تطبيقات MERN متكاملة، وأوثق رحلتي البرمجية في العلن.";
+      return "أبني وأصون تطبيقات React و Node.js قيد الإنتاج: لوحات تحكم، محادثة فورية، واجهات برمجية، والمراقبة التي تبقيها مستقرة.";
     }
-    return "Welcome to my desk. I craft clean frontend experiences, engineer full-stack MERN apps, and document my building journey in public.";
+    return "I build and maintain React and Node.js apps in production: dashboards, real-time chat, APIs, and the monitoring that keeps them healthy.";
   };
 
   const getPills = () => {
     if (language === 'de') {
       return [
-        { label: "Sauberes UI/UX", color: "var(--clay)" },
-        { label: "MERN-Anwendungen", color: "var(--olive)" },
-        { label: "Öffentlich bauen", color: "var(--denim)" }
+        { label: "React + TypeScript", color: "var(--clay)" },
+        { label: "Node.js-APIs", color: "var(--olive)" },
+        { label: "AWS & Monitoring", color: "var(--denim)" }
       ];
     }
     if (language === 'ar') {
       return [
-        { label: "تصميم واجهات مميزة", color: "var(--clay)" },
-        { label: "تطبيقات MERN", color: "var(--olive)" },
-        { label: "البناء في العلن", color: "var(--denim)" }
+        { label: "React + TypeScript", color: "var(--clay)" },
+        { label: "Node.js APIs", color: "var(--olive)" },
+        { label: "AWS & Monitoring", color: "var(--denim)" }
       ];
     }
     return [
-      { label: "Crafting clean UI/UX", color: "var(--clay)" },
-      { label: "MERN Stack Dev", color: "var(--olive)" },
-      { label: "Building in Public", color: "var(--denim)" }
+      { label: "React + TypeScript", color: "var(--clay)" },
+      { label: "Node.js APIs", color: "var(--olive)" },
+      { label: "AWS & Monitoring", color: "var(--denim)" }
     ];
   };
 
   const pills = getPills();
+  const hire = getHireCopy(language);
 
   return (
     <header className="relative min-h-screen flex flex-col justify-center items-center overflow-hidden bg-paper pt-28 pb-16">
@@ -86,7 +88,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ setIsResumeOpen, curre
           <circle cx="80" cy="55" r="1.5" fill="currentColor" />
           <circle cx="20" cy="25" r="1" fill="currentColor" />
         </svg>
-        <span className="font-handwriting text-[10px] text-denim block ml-4 -mt-2 rotate-[-5deg]">high fidelity MERN...</span>
+        <span className="font-handwriting text-[10px] text-denim block ml-4 -mt-2 rotate-[-5deg]">react + node...</span>
       </div>
 
       {/* Pencil Scratches / Desk Scribble background element */}
@@ -149,15 +151,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ setIsResumeOpen, curre
                   <h1 className="font-sans text-[clamp(1.8rem,3.6vw,2.85rem)] font-extrabold leading-[1.15] text-ink tracking-tighter mb-4">
                     {isRtl ? (
                       <>
-                        مهندس برمجيات، <span className="text-clay font-black">أبني في العلن.</span>
+                        مطور ويب متكامل، <span className="text-clay font-black">أطلق تطبيقات React و Node للإنتاج.</span>
                       </>
                     ) : language === 'de' ? (
                       <>
-                        Software-Dev, <span className="text-clay font-black">baut in der Öffentlichkeit.</span>
+                        Full-Stack-Entwickler, <span className="text-clay font-black">bringt React & Node in Produktion.</span>
                       </>
                     ) : (
                       <>
-                        Software dev, <span className="text-clay font-black">building in public.</span>
+                        Full-stack developer <span className="text-clay font-black">shipping React &amp; Node to production.</span>
                       </>
                     )}
                   </h1>
@@ -174,7 +176,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ setIsResumeOpen, curre
                     {pills.map((pill, idx) => (
                       <div 
                         key={idx}
-                        className="bg-paper-2 border border-line text-ink-soft hover:text-clay hover:border-clay hover:bg-card px-3 py-1.5 rounded-full text-xs font-semibold select-none flex items-center gap-2 transition-all duration-200 cursor-pointer shadow-sm hover:translate-y-[-1px]"
+                        className="bg-paper-2 border border-line text-ink-soft px-3 py-1.5 rounded-full text-xs font-semibold select-none flex items-center gap-2 shadow-sm"
                       >
                         <span 
                           className="w-2 h-2 rounded-full shrink-0" 
@@ -183,6 +185,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ setIsResumeOpen, curre
                         <span>{pill.label}</span>
                       </div>
                     ))}
+                  </div>
+
+                  {/* Availability + time zone, so visitors know right away */}
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold text-ink-soft">
+                    <span className="flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-olive animate-pulse"></span>
+                      {hire.availability}
+                    </span>
+                    <span className="text-ink-soft/60">{hire.timezone}</span>
                   </div>
 
                   {/* Call to Actions & Social Connections */}
@@ -194,6 +205,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ setIsResumeOpen, curre
                       <FileText size={14} />
                       <span>{t.resume}</span>
                     </button>
+
+                    <a
+                      href="#work-with-me"
+                      className="group px-5 py-2.5 bg-card border border-line text-ink hover:text-clay hover:border-clay font-semibold text-xs tracking-widest uppercase rounded-sm shadow-sm hover:-translate-y-0.5 transition-all flex items-center gap-2 select-none"
+                    >
+                      <span>{hire.workWithMeCta}</span>
+                      <ArrowRight size={14} className={`transition-transform group-hover:translate-x-0.5 ${isRtl ? 'rotate-180' : ''}`} />
+                    </a>
 
                     <div className="flex gap-2">
                       {socialLinks.map((social) => {
@@ -248,10 +267,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ setIsResumeOpen, curre
               <div className="absolute -top-12 -right-1 sm:-right-8 sm:-top-10 rotate-[6deg] z-10 max-w-[150px] sm:max-w-[180px] pointer-events-none select-none">
                 <p className={`font-handwriting text-clay text-base sm:text-xl leading-none ${language === 'ar' ? 'text-right' : 'text-left'}`}>
                   {language === 'de' 
-                    ? "immer am lernen — schreibe es auf!" 
+                    ? "erst ausliefern, dann aufschreiben" 
                     : language === 'ar'
-                    ? "أتعلم باستمرار — وأسجل رحلتي!"
-                    : "still figuring it out — writing it down anyway"
+                    ? "أُطلق أولاً، ثم أدوّن"
+                    : "ship it first, then write it down"
                   }
                 </p>
               </div>

@@ -6,7 +6,7 @@ Personal portfolio with a self-updating blog and prompt library. **No backend, n
 
 | Route | What it is |
 | --- | --- |
-| `/` | Home — hero, about, skills, experience, projects, certifications |
+| `/` | Home — hero, about, skills, experience, case notes, projects, work with me, certifications, contact |
 | `/prompts` | Prompt library — reusable AI prompts with copy / open-in-Claude / open-in-ChatGPT |
 | `/prompts/:slug` | Full prompt view (markdown) |
 | `/blog` | Blog index |
@@ -64,7 +64,11 @@ Edit the matching JSON in `content/data/`:
 
 > These JSON files are bundled at build time, so they update on the next deploy (Vercel/Netlify auto-deploys on push). Blog & prompts additionally update live without any deploy.
 
-`content/site.json` configures which repo/branch the live fetch reads from.
+`content/site.json` configures which repo/branch the live fetch reads from. Keep `repo` in step with the GitHub repo name: if the repo is renamed and this isn't, live blog/prompt updates silently stop and the site falls back to the bundled copies.
+
+### Hiring sections (case notes, work with me, contact)
+
+Copy for these lives in `features/home/hireCopy.ts` (EN / DE / AR). Keep every claim backed by the resume: no client names, no numbers you can't show.
 
 ## Project structure
 

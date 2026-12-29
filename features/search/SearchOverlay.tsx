@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Search, CornerDownLeft, FileText, FolderGit2, Terminal, PenLine } from 'lucide-react';
+import { Search, CornerDownLeft, FileText, FolderGit2, Terminal, PenLine, Briefcase } from 'lucide-react';
 import { projects } from '../../lib/data';
 import { useCollection } from '../../lib/content';
 import { useLanguage } from '../../context/LanguageContext';
@@ -20,6 +20,7 @@ interface SearchItem {
 }
 
 const groupIcons: Record<string, React.ComponentType<{ size?: number; className?: string }>> = {
+  Sections: Briefcase,
   Projects: FolderGit2,
   Prompts: Terminal,
   Blog: PenLine,
@@ -36,6 +37,13 @@ export const SearchOverlay: React.FC<SearchOverlayProps> = ({ onClose }) => {
 
   const index = useMemo<SearchItem[]>(() => {
     const items: SearchItem[] = [];
+
+    // Hiring / contact sections, so "hire", "contact" or "freelance" lands somewhere useful
+    [
+      { id: 'work-with-me', title: 'Work with me', subtitle: 'White-label work for agencies · full-time roles', href: '/#work-with-me', keywords: 'work with me hire hiring freelance white-label agency agencies services job role full-time' },
+      { id: 'case-notes', title: 'Case notes', subtitle: 'Production problems and how they were fixed', href: '/#case-notes', keywords: 'case notes case studies chat performance widget monitoring grafana prometheus' },
+      { id: 'contact', title: 'Contact', subtitle: 'Email, WhatsApp, LinkedIn, resume', href: '/#contact', keywords: 'contact email whatsapp linkedin resume cv reach' },
+    ].forEach((section) => items.push({ ...section, group: 'Sections' }));
 
     projects.forEach((project, i) =>
       items.push({
