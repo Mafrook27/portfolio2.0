@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Eye, Download, Phone, Sun, Moon, Terminal, PenLine, User, Briefcase, Mail } from 'lucide-react';
+import { resume } from '../../lib/resume';
 import { getHireCopy } from '../../features/home/hireCopy';
 import { socialLinks } from '../../lib/data';
 import { useLanguage } from '../../context/LanguageContext';
@@ -115,8 +116,9 @@ export const MenuPanel: React.FC<MenuPanelProps> = ({ setMenuOpen, setIsResumeOp
               View
             </button>
             <a
-              href="/resume.pdf"
-              download
+              href={resume.downloadUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={close}
               className="flex flex-col items-center gap-1 py-2.5 rounded-lg border border-line bg-paper-2 text-ink-soft text-[9px] font-bold uppercase tracking-wider active:scale-95 hover:text-clay transition-all"
             >

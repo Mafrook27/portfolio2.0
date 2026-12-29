@@ -66,6 +66,15 @@ Edit the matching JSON in `content/data/`:
 
 `content/site.json` configures which repo/branch the live fetch reads from. Keep `repo` in step with the GitHub repo name: if the repo is renamed and this isn't, live blog/prompt updates silently stop and the site falls back to the bundled copies.
 
+### Resume (served from Google Drive)
+
+Every resume button (hero, menu, modal, contact) reads from one place: `lib/resume.ts`.
+
+- The file is the Google Drive PDF whose id is in `content/site.json` → `resumeDriveId` (or the `VITE_RESUME_DRIVE_ID` env var in Vercel, which wins if set).
+- The file must be shared as **Anyone with the link → Viewer**, or visitors see a "request access" page.
+- To update the resume: in Drive, right-click the file → **File information → Manage versions → Upload new version**. The id and link stay the same, so the site shows the new resume with no commit and no redeploy.
+- If no id is set, the site falls back to the bundled `public/resume.pdf`.
+
 ### Hiring sections (case notes, work with me, contact)
 
 Copy for these lives in `features/home/hireCopy.ts` (EN / DE / AR). Keep every claim backed by the resume: no client names, no numbers you can't show.

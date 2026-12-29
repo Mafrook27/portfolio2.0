@@ -5,6 +5,7 @@ import { PhysicalCard } from '../../components/ui/PhysicalCard';
 import { Reveal } from '../../components/ui/Reveal';
 import { useLanguage } from '../../context/LanguageContext';
 import { useTheme } from '../../context/ThemeContext';
+import { resume } from '../../lib/resume';
 import { getHireCopy, CONTACT_EMAIL, WHATSAPP_LINK, LINKEDIN_LINK } from './hireCopy';
 
 interface ContactSectionProps {
@@ -72,7 +73,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ handleCopyEmail,
                   <Linkedin size={15} className="shrink-0" />
                   <span className="text-xs font-semibold">{c.linkedinLabel}</span>
                 </a>
-                <a href="/resume.pdf" download className={linkClass}>
+                <a href={resume.downloadUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
                   <Download size={15} className="shrink-0" />
                   <span className="text-xs font-semibold">{c.resumeLabel}</span>
                 </a>

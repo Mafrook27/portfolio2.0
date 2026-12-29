@@ -4,5 +4,6 @@
   "branch": "main",
   "contentDir": "content",
   "liveFetch": true,
-  "cacheMinutes": 10
+  "cacheMinutes": 10,
+  "resumeDriveId": "1oDX7dbcF0IYP8TJmj-nfpG6gOsX1dD9o"
 }
