@@ -6,7 +6,7 @@ Personal portfolio with a self-updating blog and prompt library. **No backend, n
 
 | Route | What it is |
 | --- | --- |
-| `/` | Home — hero, about, skills, experience, case notes, projects, work with me, certifications, contact |
+| `/` | Home — hero, about, skills, experience, what I can do for you, projects, certifications, contact |
 | `/prompts` | Prompt library — reusable AI prompts with copy / open-in-Claude / open-in-ChatGPT |
 | `/prompts/:slug` | Full prompt view (markdown) |
 | `/blog` | Blog index |
@@ -59,7 +59,8 @@ The prompt text itself (markdown). This whole body is what
 
 Edit the matching JSON in `content/data/`:
 
-- `projects.json`, `skills.json`, `certifications.json`, `experience.json`, `education.json`, `socials.json`
+- `projects.json`, `skills.json`, `certifications.json`, `experience.json`, `socials.json`
+- New job: add one entry to the top of `experience.json` (newest first). It gets its own folder tab and colour by itself. Text fields take `en`, and optionally `de` and `ar`; a missing language shows the English text.
 - `icon` is a string name resolved via `lib/icons.ts` (any name already registered there; unknown names fall back to a code icon). To use a brand-new icon, add one line to the registry in `lib/icons.ts`.
 
 > These JSON files are bundled at build time, so they update on the next deploy (Vercel/Netlify auto-deploys on push). Blog & prompts additionally update live without any deploy.

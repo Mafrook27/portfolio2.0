@@ -1,11 +1,13 @@
 // All portfolio data lives in /content/data/*.json — edit those files (no
-// code changes) to add projects, skills or certifications.
+// code changes) to add projects, skills, certifications or jobs.
 // Icons are referenced by name and resolved through lib/icons.ts.
 import { getIcon, type IconComponent } from './icons';
 import socialsJson from '../content/data/socials.json';
 import skillsJson from '../content/data/skills.json';
 import projectsJson from '../content/data/projects.json';
 import certificationsJson from '../content/data/certifications.json';
+import experienceJson from '../content/data/experience.json';
+import type { Language } from '../context/LanguageContext';
 
 export interface SocialLink {
   name: string;
@@ -39,6 +41,26 @@ export interface Certification {
   inProgress: boolean;
 }
 
+/** Text written in each language. English is required; the others fall back to it. */
+export type Localized = { en: string } & Partial<Record<Language, string>>;
+
+export const inLanguage = (text: Localized, language: Language) => text[language] ?? text.en;
+
+export interface ExperienceStep {
+  title: Localized;
+  tag: Localized;
+  text: Localized;
+}
+
+export interface Experience {
+  company: string;
+  /** Short name on the folder tab. */
+  tab: string;
+  years: Localized;
+  meta: Localized;
+  steps: ExperienceStep[];
+}
+
 const withIcon = <T extends { icon?: string }>(item: T) => ({
   ...item,
   icon: getIcon(item.icon),
@@ -58,5 +80,8 @@ export const skills: Record<SkillGroup, Skill[]> = {
 export const projects = projectsJson as Project[];
 
 export const certifications: Certification[] = certificationsJson;
+
+// Newest job first. Each job gets its own folder tab.
+export const experience: Experience[] = experienceJson;
 
 export const findSocial = (name: string) => socialLinks.find((link) => link.name === name);

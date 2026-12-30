@@ -1,20 +1,7 @@
 // Text for the home page sections, in English, German and Arabic.
 // Every line describes his own work; no client names, counts or made-up results.
+// Jobs live in content/data/experience.json.
 import type { Language } from '../../context/LanguageContext';
-
-export interface TimelineStep {
-  title: string;
-  tag: string;
-  text: string;
-}
-
-export interface JobCopy {
-  company: string;
-  tab: string;
-  years: string;
-  meta: string;
-  steps: TimelineStep[];
-}
 
 export interface ServiceCopy {
   ask: string;
@@ -48,7 +35,7 @@ export interface HomeCopy {
   nextOne: string;
   nextPage: string;
   startAgain: string;
-  jobs: JobCopy[];
+  tabHint: string;
 
   servicesKicker: string;
   servicesTitle: string;
@@ -110,64 +97,7 @@ const en: HomeCopy = {
   nextOne: '+ next one',
   nextPage: 'tap for the next page →',
   startAgain: 'tap to start again ↻',
-  jobs: [
-    {
-      company: 'Statlight Software Solutions',
-      tab: 'Statlight',
-      years: '2025 – now',
-      meta: 'Junior Software Engineer · Bengaluru, hybrid · Jun 2025 – now',
-      steps: [
-        {
-          title: 'Trainee',
-          tag: 'The first three months',
-          text: 'I started as a trainee on the loan management and onboarding platform the company builds for lending businesses.',
-        },
-        {
-          title: 'Junior Software Engineer',
-          tag: 'From month four',
-          text: 'I moved up to junior software engineer and began taking modules from the first requirement through to delivery.',
-        },
-        {
-          title: 'Angular 9 to React 18',
-          tag: 'Frontend',
-          text: "I'm part of the team moving the platform from Angular 9 to React 18. I build dashboards, forms, workflow screens and a template editor, and use React Query to keep each screen in step with the server.",
-        },
-        {
-          title: 'Chat and SMS, end to end',
-          tag: 'Communication',
-          text: 'I handle the chat app, the chat server and the SMS server: new features, fixes and support. I rebuilt the chat as a plug-in widget other teams add without extra wiring, and fixed lag on busy days by updating only what changes on screen.',
-        },
-        {
-          title: 'APIs and access',
-          tag: 'Backend',
-          text: 'I build Node.js and Express APIs with secure sign-in and role-based access, backed by MongoDB.',
-        },
-        {
-          title: 'Hosting, releases and monitoring',
-          tag: 'Operations',
-          text: 'I run these services on DigitalOcean virtual machines, handle the deployments, and trace and fix incidents after a release. A central Prometheus and Grafana dashboard shows the health of the chat and SMS servers.',
-        },
-      ],
-    },
-    {
-      company: 'a1ideaz',
-      tab: 'a1ideaz',
-      years: '2024 – 25',
-      meta: 'Technical Trainer & Freelance Developer · Mayiladuthurai · Oct 2024 – Feb 2025',
-      steps: [
-        {
-          title: 'Technical trainer',
-          tag: 'Teaching',
-          text: 'I taught students JavaScript and full-stack basics: building CRUD apps, sign-in flows and REST APIs.',
-        },
-        {
-          title: 'Freelance developer',
-          tag: 'Client work',
-          text: 'I also took on freelance development work for business clients.',
-        },
-      ],
-    },
-  ],
+  tabHint: 'tap a tab to switch',
 
   servicesKicker: 'for your project',
   servicesTitle: 'What I can do for you',
@@ -261,64 +191,7 @@ const de: HomeCopy = {
   nextOne: '+ nächste',
   nextPage: 'tippen für die nächste Seite →',
   startAgain: 'tippen, um neu zu beginnen ↻',
-  jobs: [
-    {
-      company: 'Statlight Software Solutions',
-      tab: 'Statlight',
-      years: '2025 – heute',
-      meta: 'Junior Software Engineer · Bengaluru, hybrid · Juni 2025 – heute',
-      steps: [
-        {
-          title: 'Trainee',
-          tag: 'Die ersten drei Monate',
-          text: 'Ich habe als Trainee an der Plattform für Kreditverwaltung und Onboarding angefangen, die das Unternehmen für Kreditanbieter baut.',
-        },
-        {
-          title: 'Junior Software Engineer',
-          tag: 'Ab dem vierten Monat',
-          text: 'Ich wurde Junior Software Engineer und übernahm Module von der ersten Anforderung bis zur Auslieferung.',
-        },
-        {
-          title: 'Angular 9 zu React 18',
-          tag: 'Frontend',
-          text: 'Ich gehöre zum Team, das die Plattform von Angular 9 auf React 18 umstellt. Ich baue Dashboards, Formulare, Workflow-Ansichten und einen Vorlagen-Editor und halte jede Ansicht mit React Query im Takt mit dem Server.',
-        },
-        {
-          title: 'Chat und SMS, von Anfang bis Ende',
-          tag: 'Kommunikation',
-          text: 'Ich betreue die Chat-App, den Chat-Server und den SMS-Server: neue Funktionen, Fehlerbehebungen und Support. Ich habe den Chat als Plug-in-Widget neu gebaut, das andere Teams ohne Zusatzaufwand einbinden, und Verzögerungen an vollen Tagen behoben, indem nur noch aktualisiert wird, was sich ändert.',
-        },
-        {
-          title: 'APIs und Zugriff',
-          tag: 'Backend',
-          text: 'Ich baue Node.js- und Express-APIs mit sicherer Anmeldung und rollenbasiertem Zugriff, gestützt auf MongoDB.',
-        },
-        {
-          title: 'Hosting, Releases und Monitoring',
-          tag: 'Betrieb',
-          text: 'Ich betreibe diese Dienste auf virtuellen Maschinen bei DigitalOcean, kümmere mich um die Deployments und verfolge und behebe Störungen nach einem Release. Ein zentrales Prometheus- und Grafana-Dashboard zeigt den Zustand der Chat- und SMS-Server.',
-        },
-      ],
-    },
-    {
-      company: 'a1ideaz',
-      tab: 'a1ideaz',
-      years: '2024 – 25',
-      meta: 'Technischer Trainer & freiberuflicher Entwickler · Mayiladuthurai · Okt. 2024 – Feb. 2025',
-      steps: [
-        {
-          title: 'Technischer Trainer',
-          tag: 'Unterricht',
-          text: 'Ich habe Studierenden JavaScript und Full-Stack-Grundlagen beigebracht: CRUD-Apps, Anmeldeabläufe und REST-APIs.',
-        },
-        {
-          title: 'Freiberuflicher Entwickler',
-          tag: 'Kundenarbeit',
-          text: 'Außerdem habe ich freiberuflich Entwicklungsaufträge für Geschäftskunden übernommen.',
-        },
-      ],
-    },
-  ],
+  tabHint: 'tippe auf einen Reiter zum Wechseln',
 
   servicesKicker: 'für dein Projekt',
   servicesTitle: 'Was ich für dich tun kann',
@@ -416,64 +289,7 @@ const ar: HomeCopy = {
   nextOne: '+ التالي',
   nextPage: 'اضغط للصفحة التالية ←',
   startAgain: 'اضغط للبدء من جديد ↻',
-  jobs: [
-    {
-      company: 'Statlight Software Solutions',
-      tab: 'Statlight',
-      years: '٢٠٢٥ – الآن',
-      meta: 'مهندس برمجيات مبتدئ · بنغالور، عمل هجين · يونيو ٢٠٢٥ – الآن',
-      steps: [
-        {
-          title: 'متدرّب',
-          tag: 'الأشهر الثلاثة الأولى',
-          text: 'بدأت متدرّباً على منصة إدارة القروض وتسجيل العملاء التي تبنيها الشركة لجهات الإقراض.',
-        },
-        {
-          title: 'مهندس برمجيات مبتدئ',
-          tag: 'من الشهر الرابع',
-          text: 'ترقّيت إلى مهندس برمجيات مبتدئ وبدأت أتولّى وحدات كاملة من أول متطلب حتى التسليم.',
-        },
-        {
-          title: 'من Angular 9 إلى React 18',
-          tag: 'الواجهة الأمامية',
-          text: 'أنا ضمن الفريق الذي ينقل المنصة من Angular 9 إلى React 18. أبني لوحات التحكم والنماذج وشاشات سير العمل ومحرر القوالب، وأستخدم React Query لتبقى كل شاشة متوافقة مع الخادم.',
-        },
-        {
-          title: 'المحادثة والرسائل النصية، من البداية للنهاية',
-          tag: 'التواصل',
-          text: 'أتولّى تطبيق المحادثة وخادم المحادثة وخادم الرسائل النصية: ميزات جديدة وإصلاحات ودعم. أعدت بناء المحادثة كأداة إضافية تضيفها الفرق الأخرى دون ربط إضافي، وعالجت البطء في الأيام المزدحمة بتحديث ما يتغيّر على الشاشة فقط.',
-        },
-        {
-          title: 'الواجهات البرمجية والصلاحيات',
-          tag: 'الواجهة الخلفية',
-          text: 'أبني واجهات Node.js و Express مع تسجيل دخول آمن وصلاحيات حسب الدور، مدعومة بـ MongoDB.',
-        },
-        {
-          title: 'الاستضافة والإطلاق والمراقبة',
-          tag: 'التشغيل',
-          text: 'أشغّل هذه الخدمات على أجهزة افتراضية في DigitalOcean، وأتولّى النشر، وأتتبّع الأعطال بعد الإطلاق وأصلحها. لوحة مركزية في Prometheus و Grafana تعرض حالة خادمي المحادثة والرسائل.',
-        },
-      ],
-    },
-    {
-      company: 'a1ideaz',
-      tab: 'a1ideaz',
-      years: '٢٠٢٤ – ٢٥',
-      meta: 'مدرّب تقني ومطوّر مستقل · ماييلادوثوراي · أكتوبر ٢٠٢٤ – فبراير ٢٠٢٥',
-      steps: [
-        {
-          title: 'مدرّب تقني',
-          tag: 'التدريس',
-          text: 'علّمت الطلاب JavaScript وأساسيات التطوير المتكامل: بناء تطبيقات CRUD وتسجيل الدخول وواجهات REST.',
-        },
-        {
-          title: 'مطوّر مستقل',
-          tag: 'عمل للعملاء',
-          text: 'وتوليت أيضاً أعمال تطوير مستقلة لعملاء من الشركات.',
-        },
-      ],
-    },
-  ],
+  tabHint: 'اضغط على تبويب للتبديل',
 
   servicesKicker: 'لمشروعك',
   servicesTitle: 'ما يمكنني فعله لك',
