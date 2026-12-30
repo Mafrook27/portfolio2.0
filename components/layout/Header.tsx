@@ -37,7 +37,7 @@ export const Header: React.FC<HeaderProps> = ({
   const navRef = useFadeWhileScrolling<HTMLElement>();
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-[18px] pt-3.5 lg:pt-7">
+    <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-3.5 lg:pt-7">
       <nav ref={navRef} aria-label="Main" className={`site-nav ${menuOpen ? 'is-menu-open' : ''}`}>
         <Logo onHome={onHome} />
 

@@ -13,10 +13,10 @@ interface MenuPanelProps {
   setIsResumeOpen: (open: boolean) => void;
 }
 
-const sectionLabel = 'mb-2 px-1 text-[10px] font-bold tracking-[0.16em] text-ink-soft/70 uppercase';
+const sectionLabel = 'mb-1.5 px-1 text-[10px] font-bold tracking-[0.16em] text-ink-soft/70 uppercase';
 
 // The phone menu: pages, resume, LinkedIn and GitHub, and the language.
-// It floats under the navigation bar instead of covering the whole screen.
+// A compact card under the navigation bar, the same width and look as search.
 export const MenuPanel: React.FC<MenuPanelProps> = ({ setMenuOpen, setIsResumeOpen }) => {
   const { t, language, setLanguage } = useLanguage();
   const { pathname } = useLocation();
@@ -51,15 +51,15 @@ export const MenuPanel: React.FC<MenuPanelProps> = ({ setMenuOpen, setIsResumeOp
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -12 }}
         transition={{ duration: 0.2, ease: 'easeOut' }}
-        className="soft-card fixed inset-x-[18px] top-[86px] z-50 max-h-[calc(100dvh-104px)] overflow-y-auto !bg-card p-4"
+        className="fixed inset-x-4 top-[84px] z-50 mx-auto max-h-[calc(100dvh-100px)] max-w-[560px] overflow-y-auto overscroll-contain rounded-2xl border border-line bg-card p-3 shadow-2xl"
         role="dialog"
         aria-label={t.menu}
       >
         <p className={sectionLabel}>{t.menu}</p>
-        <ul className="grid gap-0.5">
+        <ul className="grid grid-cols-2 gap-0.5">
           {getNavLinks(t).map((link) => {
             const isActive = link.kind === 'page' && pathname.startsWith(link.target);
-            const className = `block rounded-xl px-3 py-2.5 text-[15px] font-semibold ${
+            const className = `flex min-h-11 items-center rounded-xl px-3 text-[15px] font-semibold break-words ${
               isActive ? 'bg-paper-2 text-[var(--green)]' : 'text-ink hover:bg-paper-2'
             }`;
             return (
@@ -78,7 +78,7 @@ export const MenuPanel: React.FC<MenuPanelProps> = ({ setMenuOpen, setIsResumeOp
           })}
         </ul>
 
-        <div className="mt-3 border-t border-dashed border-line pt-3">
+        <div className="mt-2 border-t border-dashed border-line pt-2.5">
           <p className={sectionLabel}>{t.resume}</p>
           <div className="grid grid-cols-2 gap-2">
             <button
@@ -105,7 +105,7 @@ export const MenuPanel: React.FC<MenuPanelProps> = ({ setMenuOpen, setIsResumeOp
           </div>
         </div>
 
-        <div className="mt-3 flex items-center justify-between border-t border-dashed border-line pt-3">
+        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-dashed border-line pt-2.5">
           <div
             className="flex rounded-full border border-line bg-paper-2 p-0.5"
             role="group"
@@ -117,7 +117,7 @@ export const MenuPanel: React.FC<MenuPanelProps> = ({ setMenuOpen, setIsResumeOp
                 type="button"
                 onClick={() => setLanguage(code)}
                 aria-pressed={code === language}
-                className={`rounded-full px-3.5 py-1.5 text-[11px] font-extrabold ${
+                className={`min-h-10 min-w-11 rounded-full px-3 text-[11px] font-extrabold ${
                   code === language ? 'bg-[var(--green)] text-white' : 'text-ink-soft'
                 }`}
               >
