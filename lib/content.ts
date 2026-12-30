@@ -3,6 +3,7 @@
 // Markdown lives in /content/{blog,prompts}. Files bundled at build time are
 // the fallback; at runtime the same folders are re-fetched straight from
 // GitHub, so pushing a new .md file updates the live site without a rebuild.
+// Blog posts can also come from Notion, through the small function in /api/blog.ts.
 import { useEffect, useState } from 'react';
 import { parseFrontmatter } from './frontmatter';
 import siteConfig from '../content/site.json';
@@ -19,8 +20,8 @@ export interface ContentEntry {
   order?: number;
   body: string;
   readingMinutes: number;
-  /** 'bundled' = shipped with the build, 'live' = fetched from GitHub */
-  source: 'bundled' | 'live';
+  /** 'bundled' = shipped with the build, 'live' = fetched from GitHub, 'notion' = written in Notion */
+  source: 'bundled' | 'live' | 'notion';
 }
 
 const bundledFiles: Record<CollectionName, Record<string, string>> = {
@@ -36,19 +37,20 @@ const bundledFiles: Record<CollectionName, Record<string, string>> = {
   }) as Record<string, string>,
 };
 
-const { owner, repo, branch, contentDir, liveFetch, cacheMinutes } = siteConfig;
+const { owner, repo, branch, contentDir, liveFetch, cacheMinutes, notionBlog } = siteConfig;
 
 /** Base URL for resolving relative images inside markdown files. */
 export function assetBase(collection: CollectionName): string {
   return `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${contentDir}/${collection}/`;
 }
 
+const readingMinutes = (body: string) => Math.max(1, Math.round(body.split(/\s+/).filter(Boolean).length / 200));
+
 function toEntry(fileName: string, raw: string, source: ContentEntry['source']): ContentEntry | null {
   const { meta, body } = parseFrontmatter(raw);
   if (meta.draft === true) return null;
 
   const slug = fileName.replace(/\.md$/, '');
-  const words = body.split(/\s+/).filter(Boolean).length;
 
   return {
     slug,
@@ -59,7 +61,7 @@ function toEntry(fileName: string, raw: string, source: ContentEntry['source']):
     tags: Array.isArray(meta.tags) ? meta.tags.map(String) : [],
     order: typeof meta.order === 'number' ? meta.order : undefined,
     body,
-    readingMinutes: Math.max(1, Math.round(words / 200)),
+    readingMinutes: readingMinutes(body),
     source,
   };
 }
@@ -137,7 +139,108 @@ async function fetchLiveFiles(collection: CollectionName): Promise<Record<string
   return files;
 }
 
+// ---------------------------------------------------------------------------
+// Blog posts from Notion (via /api/blog, cached for a few minutes)
+// ---------------------------------------------------------------------------
+
+const NOTION_CACHE_MS = 3 * 60_000;
+
+async function fetchJson<T>(url: string, cacheKey: string): Promise<T | null> {
+  try {
+    const raw = sessionStorage.getItem(cacheKey);
+    if (raw) {
+      const cached = JSON.parse(raw) as { fetchedAt: number; data: T };
+      if (Date.now() - cached.fetchedAt < NOTION_CACHE_MS) return cached.data;
+    }
+  } catch {
+    // Unreadable cache — fetch again.
+  }
+
+  const response = await fetch(url, { headers: { Accept: 'application/json' } });
+  // In local dev there is no /api, and the dev server answers with the HTML page.
+  if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) return null;
+  const data = (await response.json()) as T;
+  try {
+    sessionStorage.setItem(cacheKey, JSON.stringify({ fetchedAt: Date.now(), data }));
+  } catch {
+    // Storage full/unavailable — fine, it just isn't cached.
+  }
+  return data;
+}
+
+interface NotionPost {
+  slug: string;
+  title: string;
+  date?: string;
+  summary?: string;
+  tags?: string[];
+  body?: string;
+}
+
+function notionEntry(post: NotionPost): ContentEntry | null {
+  if (typeof post?.slug !== 'string' || typeof post.title !== 'string') return null;
+  const body = typeof post.body === 'string' ? post.body : '';
+  return {
+    slug: post.slug,
+    title: post.title,
+    date: typeof post.date === 'string' ? post.date : undefined,
+    summary: typeof post.summary === 'string' ? post.summary : undefined,
+    tags: Array.isArray(post.tags) ? post.tags.map(String) : [],
+    body,
+    // 0 = not known yet; the list only has the post's details, not its words.
+    readingMinutes: body ? readingMinutes(body) : 0,
+    source: 'notion',
+  };
+}
+
+async function notionEntries(): Promise<ContentEntry[]> {
+  if (!notionBlog) return [];
+  try {
+    const data = await fetchJson<{ posts?: NotionPost[] }>('/api/blog', 'content:notion');
+    return (data?.posts ?? []).map(notionEntry).filter((entry): entry is ContentEntry => entry !== null);
+  } catch {
+    // Notion is down or not set up — the site keeps the posts it already has.
+    return [];
+  }
+}
+
+/** The words of one Notion post, fetched when the post is opened. */
+export function useNotionBody(entry?: ContentEntry) {
+  const slug = entry?.source === 'notion' && !entry.body ? entry.slug : null;
+  const [state, setState] = useState<{ slug: string; body: string | null } | null>(null);
+
+  useEffect(() => {
+    if (!slug) return;
+    let active = true;
+    fetchJson<{ post?: NotionPost }>(`/api/blog?slug=${encodeURIComponent(slug)}`, `content:notion:${slug}`)
+      .then((data) => data?.post?.body ?? null)
+      .catch(() => null)
+      .then((body) => active && setState({ slug, body }));
+    return () => {
+      active = false;
+    };
+  }, [slug]);
+
+  if (!slug) return { body: entry?.body ?? '', loading: false };
+  if (state?.slug !== slug) return { body: '', loading: true };
+  return { body: state.body ?? '', loading: false, failed: state.body === null };
+}
+
+/** Notion posts are added to the others; a Notion post with the same slug takes its place. */
+function withNotion(entries: ContentEntry[], fromNotion: ContentEntry[]): ContentEntry[] {
+  const notionSlugs = new Set(fromNotion.map((entry) => entry.slug));
+  return sortEntries('blog', [...entries.filter((entry) => !notionSlugs.has(entry.slug)), ...fromNotion]);
+}
+
 export async function loadCollection(collection: CollectionName): Promise<ContentEntry[]> {
+  if (collection === 'blog') {
+    const [entries, fromNotion] = await Promise.all([loadMarkdown('blog'), notionEntries()]);
+    return withNotion(entries, fromNotion);
+  }
+  return loadMarkdown(collection);
+}
+
+async function loadMarkdown(collection: CollectionName): Promise<ContentEntry[]> {
   if (liveFetch) {
     try {
       const files = await fetchLiveFiles(collection);
@@ -160,13 +263,14 @@ export async function loadCollection(collection: CollectionName): Promise<Conten
 
 export function useCollection(collection: CollectionName) {
   const [entries, setEntries] = useState<ContentEntry[]>(() => bundledEntries(collection));
-  const [loading, setLoading] = useState(liveFetch);
+  const fetchesLive = liveFetch || (collection === 'blog' && notionBlog);
+  const [loading, setLoading] = useState(fetchesLive);
 
   useEffect(() => {
     let active = true;
     setEntries(bundledEntries(collection));
 
-    if (!liveFetch) {
+    if (!fetchesLive) {
       setLoading(false);
       return;
     }
@@ -181,7 +285,7 @@ export function useCollection(collection: CollectionName) {
     return () => {
       active = false;
     };
-  }, [collection]);
+  }, [collection, fetchesLive]);
 
   return { entries, loading };
 }

@@ -13,7 +13,8 @@ const formatDate = (date?: string) => {
 
 export const BlogListPage: React.FC = () => {
   const { entries, loading } = useCollection('blog');
-  const isLive = entries.some((entry) => entry.source === 'live');
+  const isLive = entries.some((entry) => entry.source !== 'bundled');
+  const fromNotion = entries.some((entry) => entry.source === 'notion');
 
   return (
     <main className="max-w-3xl mx-auto px-6 pt-28 sm:pt-32 pb-20 min-h-screen" dir="ltr">
@@ -28,7 +29,7 @@ export const BlogListPage: React.FC = () => {
         </p>
         <p className="mt-2 flex items-center gap-1.5 text-[9px] font-mono font-bold uppercase tracking-widest text-ink-soft/50">
           <Rss size={10} className={isLive ? 'text-olive' : 'text-ink-soft/40'} />
-          {loading ? 'Syncing from GitHub…' : isLive ? 'Live · synced from GitHub' : 'Bundled content'}
+          {loading ? 'Syncing posts…' : fromNotion ? 'Live · synced from Notion' : isLive ? 'Live · synced from GitHub' : 'Bundled content'}
         </p>
       </header>
 
@@ -50,11 +51,15 @@ export const BlogListPage: React.FC = () => {
               <span className="handwritten text-sm normal-case tracking-normal text-clay">
                 {formatDate(post.date)}
               </span>
-              <span className="h-3 w-px bg-line"></span>
-              <span className="flex items-center gap-1">
-                <Clock size={10} />
-                {post.readingMinutes} min read
-              </span>
+              {post.readingMinutes > 0 && (
+                <>
+                  <span className="h-3 w-px bg-line"></span>
+                  <span className="flex items-center gap-1">
+                    <Clock size={10} />
+                    {post.readingMinutes} min read
+                  </span>
+                </>
+              )}
             </div>
             <h2 className="mt-2 font-sans font-extrabold text-lg sm:text-xl text-ink group-hover:text-clay transition-colors leading-snug">
               {post.title}
