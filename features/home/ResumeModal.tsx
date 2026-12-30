@@ -44,7 +44,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-md flex items-center justify-center p-2 sm:p-4"
+      className="fixed inset-0 z-50 bg-ink/55 flex items-center justify-center p-2 sm:p-4"
       onClick={onClose}
     >
       <motion.div
@@ -112,7 +112,8 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                 <>
                   <p className="text-sm font-semibold text-text-primary">The preview is taking a while.</p>
                   <p className="text-xs text-text-secondary max-w-xs">
-                    Use <strong>Download PDF</strong> or <strong>Open</strong> above. They always get the latest resume.
+                    Use <strong>Download PDF</strong> or <strong>Open</strong> above. They always get the
+                    latest resume.
                   </p>
                 </>
               )}

@@ -1,0 +1,19 @@
+/* About me drawing. The motion itself is SVG <animate>, so it needs no CSS timeline.
+   Reduced motion shows the finished triangle instead. */
+.about-drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.about-still {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-moving {
+    display: none;
+  }
+  .about-still {
+    display: inline;
+  }
+}

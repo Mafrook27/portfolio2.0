@@ -6,7 +6,7 @@ Personal portfolio with a self-updating blog and prompt library. **No backend, n
 
 | Route | What it is |
 | --- | --- |
-| `/` | Home — hero, about, skills, experience, case notes, projects, work with me, certifications, contact |
+| `/` | Home — hero, about, skills, experience, what I can do for you, projects, certifications, contact |
 | `/prompts` | Prompt library — reusable AI prompts with copy / open-in-Claude / open-in-ChatGPT |
 | `/prompts/:slug` | Full prompt view (markdown) |
 | `/blog` | Blog index |
@@ -38,6 +38,22 @@ mermaid fences render as diagrams, images work too.
 - `draft: true` in frontmatter hides a post
 - Images: put them in `content/blog/` and reference relatively (`![alt](diagram.png)`), or use absolute URLs
 
+### Write a post in Notion (easiest)
+
+Posts can also be written in Notion. The small function in [`api/blog.ts`](api/blog.ts) reads them on the server, so the Notion key never reaches the browser.
+
+1. Notion database **Posts** with the fields `Name`, `Date`, `Published` (checkbox), `Slug`, `Summary` (and optionally `Tags`, multi-select).
+2. Connect the integration to the page that holds the database (page menu → Connections → add the integration).
+3. In Vercel, add `NOTION_TOKEN` (the integration's secret) for Production and Preview, then redeploy. `NOTION_DATABASE_ID` is optional; the default is in `api/blog.ts`.
+4. Write the post and tick **Published**. It shows on the site within a few minutes. Untick it to hide it again.
+
+- `Slug` is the URL (`/blog/my-post`). Left empty, it's made from the title. Two posts with the same slug: the older one keeps it, the newer gets `-2`.
+- A Notion post with the same slug as a markdown post replaces it.
+- Diagrams: a Notion code block with the language set to **Mermaid**, or a picture. Wide ones get an "Open bigger" button.
+- Pictures: upload them into Notion. A picture that only points at another website can stop working when that site removes it.
+- Headings, lists, to-dos, quotes, callouts, toggles, code, tables, equations, dividers and links all come across. Sub-pages inside a post are never shown.
+- If Notion is down or the key is missing, the blog still shows the markdown posts.
+
 ### Add a prompt
 
 Create `content/prompts/my-prompt.md`:
@@ -59,7 +75,8 @@ The prompt text itself (markdown). This whole body is what
 
 Edit the matching JSON in `content/data/`:
 
-- `projects.json`, `skills.json`, `certifications.json`, `experience.json`, `education.json`, `socials.json`
+- `projects.json`, `skills.json`, `certifications.json`, `experience.json`, `socials.json`
+- New job: add one entry to the top of `experience.json` (newest first). It gets its own folder tab and colour by itself. Text fields take `en`, and optionally `de` and `ar`; a missing language shows the English text.
 - `icon` is a string name resolved via `lib/icons.ts` (any name already registered there; unknown names fall back to a code icon). To use a brand-new icon, add one line to the registry in `lib/icons.ts`.
 
 > These JSON files are bundled at build time, so they update on the next deploy (Vercel/Netlify auto-deploys on push). Blog & prompts additionally update live without any deploy.
@@ -82,10 +99,11 @@ Copy for these lives in `features/home/hireCopy.ts` (EN / DE / AR). Keep every c
 ## Project structure
 
 ```
+├── api/blog.ts              # Vercel function: blog posts from Notion
 ├── App.tsx                  # Router + app shell (header, menu, search, footer)
 ├── components/
 │   ├── layout/              # Header, MenuPanel, Footer
-│   ├── markdown/            # MarkdownRenderer, CodeBlock, Mermaid
+│   ├── markdown/            # MarkdownRenderer, CodeBlock, Mermaid, MarkdownImage, ZoomView
 │   └── ui/                  # PhysicalCard, PushPin, SectionHeading, …
 ├── context/                 # Theme, Language, Performance, Ui providers
 ├── features/

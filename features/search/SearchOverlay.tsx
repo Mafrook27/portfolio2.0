@@ -38,11 +38,60 @@ export const SearchOverlay: React.FC<SearchOverlayProps> = ({ onClose }) => {
   const index = useMemo<SearchItem[]>(() => {
     const items: SearchItem[] = [];
 
-    // Hiring / contact sections, so "hire", "contact" or "freelance" lands somewhere useful
+    // Sections of the home page, so words like "hire", "skills" or "contact" land somewhere useful
     [
-      { id: 'work-with-me', title: 'Work with me', subtitle: 'White-label work for agencies · full-time roles', href: '/#work-with-me', keywords: 'work with me hire hiring freelance white-label agency agencies services job role full-time' },
-      { id: 'case-notes', title: 'Case notes', subtitle: 'Production problems and how they were fixed', href: '/#case-notes', keywords: 'case notes case studies chat performance widget monitoring grafana prometheus' },
-      { id: 'contact', title: 'Contact', subtitle: 'Email, WhatsApp, LinkedIn, resume', href: '/#contact', keywords: 'contact email whatsapp linkedin resume cv reach' },
+      {
+        id: 'about',
+        title: 'About me',
+        subtitle: 'Give me a problem, and I will own it',
+        href: '/#about',
+        keywords: 'about me who profile full-stack developer',
+      },
+      {
+        id: 'skills',
+        title: 'Skills',
+        subtitle: 'Frontend, backend, cloud and DevOps, AI-assisted coding',
+        href: '/#skills',
+        keywords:
+          'skills react next.js typescript angular tailwind node python fastapi mongodb mysql redis linux digitalocean aws docker ci/cd github actions prometheus grafana claude google ai spec-driven',
+      },
+      {
+        id: 'experience',
+        title: 'Experience',
+        subtitle: 'Statlight Software Solutions, a1ideaz',
+        href: '/#experience',
+        keywords:
+          'experience work job statlight a1ideaz chat sms angular react migration apis monitoring trainer',
+      },
+      {
+        id: 'work-with-me',
+        title: 'What I can do for you',
+        subtitle: 'Build, connect, fix and run your app',
+        href: '/#work-with-me',
+        keywords:
+          'work with me hire hiring freelance services project build connect integrations fix slow run deploy',
+      },
+      {
+        id: 'projects',
+        title: 'Projects',
+        subtitle: 'HTML Form Editor, AccessVault',
+        href: '/#projects',
+        keywords: 'projects form editor accessvault credential manager',
+      },
+      {
+        id: 'certifications',
+        title: 'Certifications',
+        subtitle: 'HackerRank, AWS Academy, freeCodeCamp',
+        href: '/#certifications',
+        keywords: 'certifications certificates hackerrank aws freecodecamp cloud',
+      },
+      {
+        id: 'contact',
+        title: 'Contact',
+        subtitle: 'Email, WhatsApp, LinkedIn, GitHub',
+        href: '/#contact',
+        keywords: 'contact email whatsapp linkedin github resume cv reach hello',
+      },
     ].forEach((section) => items.push({ ...section, group: 'Sections' }));
 
     projects.forEach((project, i) =>
@@ -63,7 +112,8 @@ export const SearchOverlay: React.FC<SearchOverlayProps> = ({ onClose }) => {
         title: prompt.title,
         subtitle: prompt.category,
         href: `/prompts/${prompt.slug}`,
-        keywords: `${prompt.title} ${prompt.category ?? ''} ${prompt.summary ?? ''} ${prompt.tags.join(' ')}`.toLowerCase(),
+        keywords:
+          `${prompt.title} ${prompt.category ?? ''} ${prompt.summary ?? ''} ${prompt.tags.join(' ')}`.toLowerCase(),
       }),
     );
 
@@ -136,7 +186,7 @@ export const SearchOverlay: React.FC<SearchOverlayProps> = ({ onClose }) => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.15 }}
-      className="fixed inset-0 z-[70] bg-ink/25 backdrop-blur-[3px] flex items-start justify-center px-4 pt-[12vh]"
+      className="fixed inset-0 z-[70] bg-ink/30 flex items-start justify-center px-4 pt-[12vh]"
       onClick={onClose}
     >
       <motion.div

@@ -1,0 +1,931 @@
+/* Drawings for "What I can do for you". Times are seconds on a 7s timeline that starts when the section is in view. */
+@keyframes svc-build-1 {
+  0.00% {
+    stroke-dashoffset: 1;
+  }
+  36.34% {
+    stroke-dashoffset: 1;
+  }
+  41.34% {
+    stroke-dashoffset: 0;
+  }
+  100.00% {
+    stroke-dashoffset: 0;
+  }
+}
+.svc-build-1 {
+  animation: svc-build-1 7s ease-out both;
+}
+@keyframes svc-build-2 {
+  0.00% {
+    opacity: 0;
+    transform: translate(-30px, -26px) rotate(-24deg) scale(0.8);
+  }
+  19.20% {
+    opacity: 0;
+    transform: translate(-30px, -26px) rotate(-24deg) scale(0.8);
+  }
+  20.91% {
+    opacity: 1;
+    transform: translate(-24px, -20.8px) rotate(-24deg) scale(0.85);
+  }
+  28.06% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  100.00% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+}
+.svc-build-2 {
+  animation: svc-build-2 7s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+@keyframes svc-build-3 {
+  0.00% {
+    opacity: 0;
+    transform: translate(-38px, 14px) rotate(30deg) scale(0.8);
+  }
+  20.91% {
+    opacity: 0;
+    transform: translate(-38px, 14px) rotate(30deg) scale(0.8);
+  }
+  22.63% {
+    opacity: 1;
+    transform: translate(-30.4px, 11.2px) rotate(30deg) scale(0.85);
+  }
+  29.77% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  100.00% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+}
+.svc-build-3 {
+  animation: svc-build-3 7s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+@keyframes svc-build-4 {
+  0.00% {
+    opacity: 0;
+    transform: translate(36px, -22px) rotate(-40deg) scale(0.8);
+  }
+  22.34% {
+    opacity: 0;
+    transform: translate(36px, -22px) rotate(-40deg) scale(0.8);
+  }
+  24.06% {
+    opacity: 1;
+    transform: translate(28.8px, -17.6px) rotate(-40deg) scale(0.85);
+  }
+  31.20% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  100.00% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+}
+.svc-build-4 {
+  animation: svc-build-4 7s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+@keyframes svc-build-5 {
+  0.00% {
+    opacity: 0;
+    transform: translate(40px, 18px) rotate(22deg) scale(0.8);
+  }
+  23.49% {
+    opacity: 0;
+    transform: translate(40px, 18px) rotate(22deg) scale(0.8);
+  }
+  25.20% {
+    opacity: 1;
+    transform: translate(32px, 14.4px) rotate(22deg) scale(0.85);
+  }
+  32.34% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  100.00% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+}
+.svc-build-5 {
+  animation: svc-build-5 7s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+@keyframes svc-build-6 {
+  0.00% {
+    opacity: 0;
+    transform: translate(8px, 30px) rotate(-50deg) scale(0.8);
+  }
+  24.91% {
+    opacity: 0;
+    transform: translate(8px, 30px) rotate(-50deg) scale(0.8);
+  }
+  26.63% {
+    opacity: 1;
+    transform: translate(6.4px, 24px) rotate(-50deg) scale(0.85);
+  }
+  33.77% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  100.00% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+}
+.svc-build-6 {
+  animation: svc-build-6 7s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+@keyframes svc-build-7 {
+  0.00% {
+    opacity: 0;
+    transform: translate(18px, 16px);
+  }
+  42.06% {
+    opacity: 0;
+    transform: translate(18px, 16px);
+  }
+  44.20% {
+    opacity: 1;
+    transform: translate(18px, 16px);
+  }
+  50.63% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  100.00% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+.svc-build-7 {
+  animation: svc-build-7 7s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes svc-build-flow-1 {
+  0.00% {
+    opacity: 0.7;
+    transform: scale(0.3);
+  }
+  22.00% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+  100.00% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+.svc-build-flow-1 {
+  animation: svc-build-flow-1 3.6s ease-in-out 3.644s infinite both;
+}
+@keyframes svc-build-loop-1 {
+  0.00% {
+    transform: none;
+  }
+  6.00% {
+    transform: scale(0.86);
+  }
+  12.00% {
+    transform: none;
+  }
+  100.00% {
+    transform: none;
+  }
+}
+.svc-build-loop-1 {
+  animation: svc-build-loop-1 3.6s ease-in-out 3.594s infinite both;
+}
+@keyframes svc-connect-1 {
+  0.00% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  27.37% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  31.66% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100.00% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.svc-connect-1 {
+  animation: svc-connect-1 7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes svc-connect-2 {
+  0.00% {
+    stroke-dashoffset: 1;
+  }
+  31.66% {
+    stroke-dashoffset: 1;
+  }
+  38.09% {
+    stroke-dashoffset: 0;
+  }
+  100.00% {
+    stroke-dashoffset: 0;
+  }
+}
+.svc-connect-2 {
+  animation: svc-connect-2 7s ease-out both;
+}
+@keyframes svc-connect-3 {
+  0.00% {
+    stroke-dashoffset: 1;
+  }
+  35.23% {
+    stroke-dashoffset: 1;
+  }
+  41.66% {
+    stroke-dashoffset: 0;
+  }
+  100.00% {
+    stroke-dashoffset: 0;
+  }
+}
+.svc-connect-3 {
+  animation: svc-connect-3 7s ease-out both;
+}
+@keyframes svc-connect-4 {
+  0.00% {
+    stroke-dashoffset: 1;
+  }
+  38.80% {
+    stroke-dashoffset: 1;
+  }
+  45.23% {
+    stroke-dashoffset: 0;
+  }
+  100.00% {
+    stroke-dashoffset: 0;
+  }
+}
+.svc-connect-4 {
+  animation: svc-connect-4 7s ease-out both;
+}
+@keyframes svc-connect-5 {
+  0.00% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  37.66% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  41.94% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100.00% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.svc-connect-5 {
+  animation: svc-connect-5 7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes svc-connect-6 {
+  0.00% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  41.23% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  45.51% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100.00% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.svc-connect-6 {
+  animation: svc-connect-6 7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes svc-connect-7 {
+  0.00% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  44.80% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  49.09% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100.00% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.svc-connect-7 {
+  animation: svc-connect-7 7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes svc-connect-flow-1 {
+  0.00% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  5.00% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  30.00% {
+    opacity: 1;
+    transform: translate(-25px, -14px);
+  }
+  34.00% {
+    opacity: 0;
+    transform: translate(-25px, -14px);
+  }
+  100.00% {
+    opacity: 0;
+    transform: translate(-25px, -14px);
+  }
+}
+.svc-connect-flow-1 {
+  animation: svc-connect-flow-1 2.85s cubic-bezier(0.45, 0, 0.55, 1) 3.716s infinite both;
+}
+@keyframes svc-connect-loop-1 {
+  0.00% {
+    transform: none;
+  }
+  30.00% {
+    transform: none;
+  }
+  36.00% {
+    transform: scale(1.2);
+  }
+  44.00% {
+    transform: none;
+  }
+  100.00% {
+    transform: none;
+  }
+}
+.svc-connect-loop-1 {
+  animation: svc-connect-loop-1 2.85s ease-in-out 3.716s infinite both;
+}
+@keyframes svc-connect-flow-2 {
+  0.00% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  5.00% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  30.00% {
+    opacity: 1;
+    transform: translate(25px, -14px);
+  }
+  34.00% {
+    opacity: 0;
+    transform: translate(25px, -14px);
+  }
+  100.00% {
+    opacity: 0;
+    transform: translate(25px, -14px);
+  }
+}
+.svc-connect-flow-2 {
+  animation: svc-connect-flow-2 2.85s cubic-bezier(0.45, 0, 0.55, 1) 4.666s infinite both;
+}
+@keyframes svc-connect-loop-2 {
+  0.00% {
+    transform: none;
+  }
+  30.00% {
+    transform: none;
+  }
+  36.00% {
+    transform: scale(1.2);
+  }
+  44.00% {
+    transform: none;
+  }
+  100.00% {
+    transform: none;
+  }
+}
+.svc-connect-loop-2 {
+  animation: svc-connect-loop-2 2.85s ease-in-out 4.666s infinite both;
+}
+@keyframes svc-connect-flow-3 {
+  0.00% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  5.00% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  30.00% {
+    opacity: 1;
+    transform: translate(0px, 16px);
+  }
+  34.00% {
+    opacity: 0;
+    transform: translate(0px, 16px);
+  }
+  100.00% {
+    opacity: 0;
+    transform: translate(0px, 16px);
+  }
+}
+.svc-connect-flow-3 {
+  animation: svc-connect-flow-3 2.85s cubic-bezier(0.45, 0, 0.55, 1) 5.616s infinite both;
+}
+@keyframes svc-connect-loop-3 {
+  0.00% {
+    transform: none;
+  }
+  30.00% {
+    transform: none;
+  }
+  36.00% {
+    transform: scale(1.2);
+  }
+  44.00% {
+    transform: none;
+  }
+  100.00% {
+    transform: none;
+  }
+}
+.svc-connect-loop-3 {
+  animation: svc-connect-loop-3 2.85s ease-in-out 5.616s infinite both;
+}
+@keyframes svc-fix-1 {
+  0.00% {
+    stroke-dashoffset: 1;
+  }
+  36.91% {
+    stroke-dashoffset: 1;
+  }
+  44.06% {
+    stroke-dashoffset: 0;
+  }
+  100.00% {
+    stroke-dashoffset: 0;
+  }
+}
+.svc-fix-1 {
+  animation: svc-fix-1 7s ease-out both;
+}
+@keyframes svc-fix-2 {
+  0.00% {
+    stroke-dashoffset: 1;
+  }
+  39.77% {
+    stroke-dashoffset: 1;
+  }
+  46.20% {
+    stroke-dashoffset: 0;
+  }
+  100.00% {
+    stroke-dashoffset: 0;
+  }
+}
+.svc-fix-2 {
+  animation: svc-fix-2 7s ease-out both;
+}
+@keyframes svc-fix-3 {
+  0.00% {
+    transform: rotate(0deg);
+  }
+  48.34% {
+    transform: rotate(0deg);
+  }
+  49.77% {
+    transform: rotate(5deg);
+  }
+  51.20% {
+    transform: rotate(-1deg);
+  }
+  54.77% {
+    transform: rotate(5deg);
+  }
+  56.20% {
+    transform: rotate(-1deg);
+  }
+  59.77% {
+    transform: rotate(5deg);
+  }
+  61.20% {
+    transform: rotate(0deg);
+  }
+  100.00% {
+    transform: rotate(0deg);
+  }
+}
+.svc-fix-3 {
+  animation: svc-fix-3 7s ease-out both;
+}
+@keyframes svc-fix-4 {
+  0.00% {
+    opacity: 0;
+    transform: none;
+  }
+  44.06% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  46.91% {
+    opacity: 1;
+    transform: none;
+  }
+  64.06% {
+    opacity: 1;
+    transform: none;
+  }
+  66.20% {
+    opacity: 1;
+    transform: translate(-1px, 2px) rotate(-10deg);
+  }
+  72.63% {
+    opacity: 1;
+    transform: translate(10px, -17px) rotate(25deg);
+  }
+  76.91% {
+    opacity: 0;
+    transform: translate(12px, -14px) rotate(30deg);
+  }
+  100.00% {
+    opacity: 0;
+    transform: translate(12px, -14px) rotate(30deg);
+  }
+}
+.svc-fix-4 {
+  animation: svc-fix-4 7s cubic-bezier(0.3, 0, 0.3, 1) both;
+}
+@keyframes svc-fix-5 {
+  0.00% {
+    opacity: 0;
+    transform: translate(14px, -10px);
+  }
+  61.91% {
+    opacity: 0;
+    transform: translate(14px, -10px);
+  }
+  64.06% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  66.20% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  72.63% {
+    opacity: 1;
+    transform: translate(10px, -17px);
+  }
+  75.49% {
+    opacity: 0;
+    transform: translate(12px, -18px);
+  }
+  100.00% {
+    opacity: 0;
+    transform: translate(12px, -18px);
+  }
+}
+.svc-fix-5 {
+  animation: svc-fix-5 7s cubic-bezier(0.3, 0, 0.3, 1) both;
+}
+@keyframes svc-fix-6 {
+  0.00% {
+    opacity: 0;
+  }
+  71.20% {
+    opacity: 0;
+  }
+  74.06% {
+    opacity: 1;
+  }
+  100.00% {
+    opacity: 1;
+  }
+}
+.svc-fix-6 {
+  animation: svc-fix-6 7s ease-out both;
+}
+@keyframes svc-fix-loop-1 {
+  0.00% {
+    transform: rotate(0deg);
+  }
+  100.00% {
+    transform: rotate(360deg);
+  }
+}
+.svc-fix-loop-1 {
+  animation: svc-fix-loop-1 4.5s linear 5.084s infinite both;
+}
+@keyframes svc-fix-loop-2 {
+  0.00% {
+    transform: rotate(0deg);
+  }
+  100.00% {
+    transform: rotate(-462.9deg);
+  }
+}
+.svc-fix-loop-2 {
+  animation: svc-fix-loop-2 4.5s linear 5.084s infinite both;
+}
+@keyframes svc-fix-7 {
+  0.00% {
+    opacity: 0;
+    transform: none;
+  }
+  75.49% {
+    opacity: 0;
+    transform: none;
+  }
+  77.63% {
+    opacity: 1;
+    transform: none;
+  }
+  85.49% {
+    opacity: 0;
+    transform: translateX(5px);
+  }
+  100.00% {
+    opacity: 0;
+    transform: translateX(5px);
+  }
+}
+.svc-fix-7 {
+  animation: svc-fix-7 7s ease-out both;
+}
+@keyframes svc-fix-8 {
+  0.00% {
+    opacity: 0;
+    transform: none;
+  }
+  76.63% {
+    opacity: 0;
+    transform: none;
+  }
+  78.77% {
+    opacity: 1;
+    transform: none;
+  }
+  86.63% {
+    opacity: 0;
+    transform: translateX(5px);
+  }
+  100.00% {
+    opacity: 0;
+    transform: translateX(5px);
+  }
+}
+.svc-fix-8 {
+  animation: svc-fix-8 7s ease-out both;
+}
+@keyframes svc-fix-9 {
+  0.00% {
+    opacity: 0;
+    transform: none;
+  }
+  77.77% {
+    opacity: 0;
+    transform: none;
+  }
+  79.91% {
+    opacity: 1;
+    transform: none;
+  }
+  87.77% {
+    opacity: 0;
+    transform: translateX(5px);
+  }
+  100.00% {
+    opacity: 0;
+    transform: translateX(5px);
+  }
+}
+.svc-fix-9 {
+  animation: svc-fix-9 7s ease-out both;
+}
+@keyframes svc-run-1 {
+  0.00% {
+    stroke-dashoffset: 1;
+  }
+  46.91% {
+    stroke-dashoffset: 1;
+  }
+  53.34% {
+    stroke-dashoffset: 0;
+  }
+  100.00% {
+    stroke-dashoffset: 0;
+  }
+}
+.svc-run-1 {
+  animation: svc-run-1 7s ease-out both;
+}
+@keyframes svc-run-2 {
+  0.00% {
+    stroke-dashoffset: 1;
+  }
+  52.63% {
+    stroke-dashoffset: 1;
+  }
+  55.49% {
+    stroke-dashoffset: 0;
+  }
+  100.00% {
+    stroke-dashoffset: 0;
+  }
+}
+.svc-run-2 {
+  animation: svc-run-2 7s ease-out both;
+}
+@keyframes svc-run-3 {
+  0.00% {
+    stroke-dashoffset: 1;
+  }
+  49.77% {
+    stroke-dashoffset: 1;
+  }
+  55.49% {
+    stroke-dashoffset: 0;
+  }
+  100.00% {
+    stroke-dashoffset: 0;
+  }
+}
+.svc-run-3 {
+  animation: svc-run-3 7s ease-out both;
+}
+@keyframes svc-run-4 {
+  0.00% {
+    opacity: 0;
+  }
+  56.91% {
+    opacity: 0;
+  }
+  58.34% {
+    opacity: 1;
+  }
+  100.00% {
+    opacity: 1;
+  }
+}
+.svc-run-4 {
+  animation: svc-run-4 7s ease-out both;
+}
+@keyframes svc-run-5 {
+  0.00% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  61.20% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  65.49% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100.00% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.svc-run-5 {
+  animation: svc-run-5 7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes svc-run-6 {
+  0.00% {
+    opacity: 0;
+  }
+  54.06% {
+    opacity: 0;
+  }
+  59.77% {
+    opacity: 1;
+  }
+  100.00% {
+    opacity: 1;
+  }
+}
+.svc-run-6 {
+  animation: svc-run-6 7s ease-out both;
+}
+@keyframes svc-run-loop-1 {
+  0.00% {
+    transform: translateY(0);
+  }
+  35.00% {
+    transform: translateY(0);
+  }
+  50.00% {
+    transform: translateY(22px);
+  }
+  85.00% {
+    transform: translateY(22px);
+  }
+  100.00% {
+    transform: translateY(0);
+  }
+}
+.svc-run-loop-1 {
+  animation: svc-run-loop-1 9s ease-in-out 4.484s infinite both;
+}
+@keyframes svc-run-loop-2 {
+  0.00% {
+    transform: translateY(22px);
+  }
+  40.00% {
+    transform: translateY(22px);
+  }
+  55.00% {
+    transform: translateY(0);
+  }
+  80.00% {
+    transform: translateY(0);
+  }
+  95.00% {
+    transform: translateY(22px);
+  }
+  100.00% {
+    transform: translateY(22px);
+  }
+}
+.svc-run-loop-2 {
+  animation: svc-run-loop-2 9s ease-in-out 4.484s infinite both;
+}
+@keyframes svc-run-flow-1 {
+  0.00% {
+    opacity: 0;
+  }
+  50.00% {
+    opacity: 0;
+  }
+  58.00% {
+    opacity: 1;
+  }
+  78.00% {
+    opacity: 1;
+  }
+  88.00% {
+    opacity: 0;
+  }
+  100.00% {
+    opacity: 0;
+  }
+}
+.svc-run-flow-1 {
+  animation: svc-run-flow-1 9s ease-in-out 4.484s infinite both;
+}
+@keyframes svc-run-flow-2 {
+  0.00% {
+    opacity: 0.15;
+    transform: scale(1);
+  }
+  50.00% {
+    opacity: 0.55;
+    transform: scale(1.6);
+  }
+  100.00% {
+    opacity: 0.15;
+    transform: scale(1);
+  }
+}
+.svc-run-flow-2 {
+  animation: svc-run-flow-2 1.8s ease-in-out 4.284s infinite both;
+}
+.service-drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+/* Reduced motion: show each drawing finished, hide the moving extras. */
+@media (prefers-reduced-motion: reduce) {
+  .service-drawing * {
+    animation: none !important;
+  }
+  .service-drawing [class*='svc-'] {
+    opacity: 1 !important;
+    stroke-dashoffset: 0 !important;
+  }
+  .service-drawing [class*='-flow-'],
+  .service-drawing .rmh {
+    opacity: 0 !important;
+  }
+}

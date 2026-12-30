@@ -1,0 +1,57 @@
+/* The doodle layer behind the home page. Desktop only. */
+.page-doodles {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .page-doodles {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .page-doodles svg {
+    position: absolute;
+    top: 0;
+    overflow: visible;
+  }
+
+  .doodles-right {
+    opacity: 0.3;
+  }
+
+  .doodles-headings {
+    opacity: 0.22;
+  }
+
+  /* The layer moves 90px less than the page over the whole scroll: a slight depth.
+     Runs on the compositor; browsers without scroll timelines just keep it still. */
+  @supports (animation-timeline: scroll()) {
+    .page-doodles svg {
+      animation: page-doodles-drift linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+/* The margin lines need room beside the content. */
+@media (max-width: 1359px) {
+  .doodles-right {
+    display: none;
+  }
+}
+
+@keyframes page-doodles-drift {
+  to {
+    transform: translateY(-90px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-doodles svg {
+    animation: none !important;
+  }
+}
