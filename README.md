@@ -63,7 +63,7 @@ Edit the JSON in `content/data/`. These update on the next deploy (every push to
 - **Project:** add an entry to `projects.json` with `title`, `desc`, `github`, optional `live`, `technologies` and `preview` (the name of a drawing in `features/home/drawings/ProjectPreviews.tsx`).
 - **Skill:** add `{ "label", "icon", "color" }` to one of the four groups in `skills.json`. `icon` is a name registered in `lib/icons.ts`.
 - **Certification:** add `title`, `issuer`, `year`, `url` and `inProgress` to `certifications.json`.
-- **Links:** `socials.json` (email, WhatsApp, LinkedIn, GitHub).
+- **Links:** `socials.json` (GitHub, LinkedIn, WhatsApp). The email address is in `lib/contact.ts`.
 
 Text on the home page (all three languages) is in `features/home/homeCopy.ts`.
 
