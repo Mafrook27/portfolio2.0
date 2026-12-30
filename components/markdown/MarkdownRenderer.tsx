@@ -3,6 +3,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { CodeBlock } from './CodeBlock';
 import { Mermaid } from './Mermaid';
+import { MarkdownImage } from './MarkdownImage';
 
 interface MarkdownRendererProps {
   markdown: string;
@@ -17,7 +18,9 @@ const extractText = (node: React.ReactNode): string => {
   return '';
 };
 
-export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ markdown, assetBaseUrl }) => {
+// Memoised: the custom pieces below are new functions on every render, so a
+// parent re-render would otherwise rebuild every diagram and picture.
+export const MarkdownRenderer = React.memo(function MarkdownRenderer({ markdown, assetBaseUrl }: MarkdownRendererProps) {
   const resolveSrc = (src?: string) => {
     if (!src) return src;
     if (/^(https?:|data:|\/)/.test(src)) return src;
@@ -40,13 +43,12 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ markdown, as
             }
             return <pre>{children}</pre>;
           },
-          img({ src, alt }) {
+          img({ src, alt, title }) {
             return (
-              <img
+              <MarkdownImage
                 src={resolveSrc(typeof src === 'string' ? src : undefined)}
                 alt={alt || ''}
-                loading="lazy"
-                className="md-img"
+                caption={title || undefined}
               />
             );
           },
@@ -71,6 +73,6 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ markdown, as
       </ReactMarkdown>
     </div>
   );
-};
+});
 
 export default MarkdownRenderer;
