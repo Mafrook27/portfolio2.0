@@ -106,9 +106,9 @@
     margin-top: 6px;
   }
 
+  /* zoom, not transform: scale, so the words are laid out at the larger size and stay sharp */
   .hero-roles > * {
-    transform: scale(1.3);
-    transform-origin: 0 0;
+    zoom: 1.3;
   }
 
   .hero-headline {

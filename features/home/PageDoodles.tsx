@@ -40,6 +40,15 @@ const smoothPath = (points: Point[]) => {
   return d;
 };
 
+// Two even strokes back from the line's end, turned the way the line arrives.
+// Added to the same path as the line, so the head always sits exactly on its end.
+const arrowHead = (tip: Point, from: Point, length = 11, spread = 0.5) => {
+  const angle = Math.atan2(tip[1] - from[1], tip[0] - from[0]);
+  const side = (turn: number) =>
+    `${(tip[0] - length * Math.cos(angle + turn)).toFixed(1)} ${(tip[1] - length * Math.sin(angle + turn)).toFixed(1)}`;
+  return ` M${side(spread)} L${tip[0]} ${tip[1]} L${side(-spread)}`;
+};
+
 const LeftPenLine: React.FC<{ headings: number[]; envelope: Point }> = ({ headings, envelope }) => {
   const margins = [70, 40, 62, 44, 64, 52];
   const points: Point[] = [[64, 500]];
@@ -49,12 +58,19 @@ const LeftPenLine: React.FC<{ headings: number[]; envelope: Point }> = ({ headin
   });
   const [ex, ey] = envelope;
   points.push([60, ey]);
-  const d = `${smoothPath(points)} C 70 ${ey + 40}, ${ex * 0.4} ${ey + 52}, ${ex * 0.68} ${ey + 46} S ${ex - 30} ${ey + 30}, ${ex} ${ey}`;
+  // The last curve arrives at the envelope from this control point, so the arrowhead follows it.
+  const arrive: Point = [ex - 44, ey + 14];
+  // A long sweep when the envelope is far from the margin (English, German);
+  // a short bend when it sits close to it (Arabic, where the layout is mirrored).
+  const ending =
+    ex > 320
+      ? `C 70 ${ey + 40}, ${ex * 0.4} ${ey + 52}, ${ex * 0.68} ${ey + 46} S ${arrive[0]} ${arrive[1]}, ${ex} ${ey}`
+      : `C 60 ${ey + 34}, ${arrive[0]} ${arrive[1]}, ${ex} ${ey}`;
+  const d = `${smoothPath(points)} ${ending}${arrowHead([ex, ey], arrive)}`;
 
   return (
     <g stroke={GREEN} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" opacity="0.35">
       <path d={d} />
-      <path d={`M${ex - 10} ${ey - 8} l10 8 l-12 4`} />
       {headings.slice(0, -1).map((top, i) => (
         <circle key={top} cx={margins[i % margins.length]} cy={top + 20} r="4" fill={GREEN} stroke="none" />
       ))}

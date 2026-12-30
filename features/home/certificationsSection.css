@@ -6,8 +6,7 @@
 
 .cert-art > * {
   display: block;
-  transform: scale(1.375);
-  transform-origin: top center;
+  zoom: 1.375;
 }
 
 .cert-grid::before,
@@ -39,7 +38,7 @@
   }
 
   .cert-art > * {
-    transform: none;
+    zoom: 1;
   }
 
   .cert-grid::before {
