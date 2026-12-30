@@ -45,15 +45,17 @@
     transition: transform 0.4s cubic-bezier(0.3, 0.7, 0.3, 1);
   }
 
-  .contact-envelope:hover {
-    transform: translateY(-8px) rotate(-1deg);
+  @media (hover: hover) {
+    .contact-envelope:hover {
+      transform: translateY(-8px) rotate(-1deg);
+    }
   }
 
+  /* zoom, not transform: scale, so the letter's text is laid out at the larger size and stays sharp */
   .contact-envelope-scale {
     width: 354px;
     margin: 0 auto;
-    transform: scale(1.36);
-    transform-origin: top center;
+    zoom: 1.36;
   }
 }
 

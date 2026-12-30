@@ -151,8 +151,14 @@
   }
 }
 
-/* Hover or keyboard focus on a certificate draws its doodle again. */
-.cert-item:hover .cert-dw,
+/* Mouse hover or keyboard focus on a certificate draws its doodle again.
+   Only for a real mouse: on touch screens hover sticks after a tap. */
+@media (hover: hover) {
+  .cert-item:hover .cert-dw {
+    animation: cert-dw-again 0.7s ease-out both;
+    animation-delay: 0s !important;
+  }
+}
 .cert-item:focus-visible .cert-dw {
   animation: cert-dw-again 0.7s ease-out both;
   animation-delay: 0s !important;

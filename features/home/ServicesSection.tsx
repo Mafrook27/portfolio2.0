@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { ArrowRight } from 'lucide-react';
 
 import { useLanguage } from '../../context/LanguageContext';
@@ -38,29 +38,19 @@ interface ServiceNoteProps {
 
 const ServiceNote: React.FC<ServiceNoteProps> = ({ service, index }) => {
   const { Drawing, ink, tape, tilt } = notes[index];
-  // Changing the key mounts the note's insides again, which replays its animation.
-  const [playCount, setPlayCount] = useState(0);
-  const replay = () => setPlayCount((count) => count + 1);
-
   const timing = {
     '--start': `${index * SECONDS_BETWEEN_NOTES}s`,
     '--letters': service.code.length,
   } as React.CSSProperties;
 
   return (
-    <div
-      className="service-card paper-grain"
-      style={{ transform: `rotate(${tilt}deg)` }}
-      tabIndex={0}
-      onMouseEnter={replay}
-      onFocus={replay}
-    >
+    <div className="service-card paper-grain" style={{ transform: `rotate(${tilt}deg)` }}>
       <span
         className="service-tape"
         style={{ background: tape, transform: `rotate(${-tilt * 2}deg)` }}
         aria-hidden="true"
       />
-      <div key={playCount} className="contents" style={timing}>
+      <div className="contents" style={timing}>
         <div className="service-art">
           <Drawing />
         </div>
